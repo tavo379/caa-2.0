@@ -1,6 +1,7 @@
 ---
 import { ArrowRight } from "lucide-astro";
 import { getLocalizedPath, type Lang } from "../lib/i18n/paths";
+import AsciiField from "./AsciiField.astro";
 
 interface Props {
     title: string;
@@ -24,11 +25,107 @@ const {
 
 const primaryHref = ctaPrimaryHref ?? getLocalizedPath(lang, "contact");
 const secondaryHref = ctaSecondaryHref ?? "#servicios";
+const plainTitle = title.replace(/<[^>]+>/g, "");
 ---
 
 <section class="hero-section ds-section--border-b">
+    <div class="hero-art" aria-hidden="true">
+        <AsciiField
+            class="hero-canvas"
+            hudId="hero-hud"
+            fontSize={9}
+            introDuration={1300}
+            layers={[
+                {
+                    src: "/ascii/cacao-branch.webp",
+                    anchor: "top-right",
+                    height: 1.04,
+                    maxWidth: 0.36,
+                    origin: [0.75, 0],
+                    narrow: { height: 0.42, maxWidth: 0.6 },
+                },
+                {
+                    src: "/ascii/avocado-monstera.webp",
+                    anchor: "bottom-left",
+                    height: 0.72,
+                    maxWidth: 0.34,
+                    origin: [0, 1],
+                    narrow: { height: 0.26, maxWidth: 0.56 },
+                },
+            ]}
+        />
+        <div class="hero-marks">
+            <span class="mark mark--1">{"{ }"}</span>
+            <span class="mark mark--2">[ ]</span>
+            <span class="mark mark--3">//</span>
+            <span class="mark mark--4">{"< >"}</span>
+            <span class="guide guide--v"></span>
+            <span class="guide guide--h"></span>
+        </div>
+        <div class="hero-hud" id="hero-hud" data-on="false">
+            <span class="hud-line hud-line--x"></span>
+            <span class="hud-line hud-line--y"></span>
+            <span class="hud-label" data-hud-label></span>
+        </div>
+    </div>
+
     <div class="hero-inner ds-container">
-        <h1 class="ds-display hero-title" set:html={title} />
+        <h1 class="ds-display hero-title" aria-label={plainTitle} data-decode set:html={title} />
+        <script is:inline>
+            // Decode the headline from scrambled glyphs. Runs inline so the
+            // split happens before first paint; layout never shifts because each
+            // real character keeps its box and the glyph is painted on top.
+            (function () {
+                var h = document.currentScript && document.currentScript.previousElementSibling;
+                if (!h || !h.hasAttribute("data-decode")) return;
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                var POOL = "$@#%&*+=<>{}[]/\\01";
+                var chars = [];
+                (function walk(node) {
+                    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+                        if (child.nodeType === 3) {
+                            var frag = document.createDocumentFragment();
+                            child.textContent.split(/(\s+)/).forEach(function (part) {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                                var word = document.createElement("span");
+                                word.className = "dc-w";
+                                word.setAttribute("aria-hidden", "true");
+                                for (var i = 0; i < part.length; i++) {
+                                    var c = document.createElement("span");
+                                    c.className = "dc-c";
+                                    c.textContent = part[i];
+                                    word.appendChild(c);
+                                    chars.push(c);
+                                }
+                                frag.appendChild(word);
+                            });
+                            child.parentNode.replaceChild(frag, child);
+                        } else if (child.nodeType === 1) {
+                            walk(child);
+                        }
+                    });
+                })(h);
+                var t0 = performance.now() + 180;
+                var meta = chars.map(function (c, i) {
+                    c.classList.add("is-scrambling");
+                    c.setAttribute("data-g", POOL[(Math.random() * POOL.length) | 0]);
+                    return { el: c, at: i * 22 + Math.random() * 180, done: false };
+                });
+                function tick(now) {
+                    var t = now - t0, left = 0;
+                    for (var i = 0; i < meta.length; i++) {
+                        var m = meta[i];
+                        if (m.done) continue;
+                        if (t >= m.at + 260) { m.el.classList.remove("is-scrambling"); m.done = true; continue; }
+                        left++;
+                        if (Math.random() < 0.4) m.el.setAttribute("data-g", POOL[(Math.random() * POOL.length) | 0]);
+                    }
+                    if (left) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            })();
+        </script>
         <p class="hero-subtitle ds-body-lg">{subtitle}</p>
         <div class="ds-btn-group hero-btns">
             <a href={primaryHref} class="ds-btn ds-btn--accent">
@@ -49,26 +146,58 @@ const secondaryHref = ctaSecondaryHref ?? "#servicios";
 
 <style>
     .hero-section {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        min-height: clamp(640px, calc(100svh - 69px), 980px);
         background-color: var(--bg);
-        padding: var(--space-32) 0 var(--space-24);
+        padding: var(--space-24) 0;
+    }
+
+    .hero-art {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+    }
+
+    /* Keeps the headline legible where the foliage reaches toward the centre. */
+    .hero-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 52% 58% at 50% 52%,
+            rgba(17, 17, 17, 0.92) 0%,
+            rgba(17, 17, 17, 0.7) 55%,
+            rgba(17, 17, 17, 0) 100%
+        );
+        pointer-events: none;
     }
 
     .hero-inner {
-        max-width: 900px;
+        position: relative;
+        max-width: 960px;
         margin-left: auto;
         margin-right: auto;
         text-align: center;
     }
 
     .hero-title {
-        font-weight: var(--font-light);
+        font-weight: var(--font-medium);
+        letter-spacing: -0.025em;
+        line-height: 1.02;
+        text-wrap: balance;
         text-align: center;
     }
 
     .hero-subtitle {
-        max-width: 580px;
-        margin: var(--space-6) auto var(--space-10);
+        max-width: 58ch;
+        margin: var(--space-8) auto var(--space-10);
         text-align: center;
+        text-wrap: pretty;
+        color: #a9a69f;
     }
 
     .hero-btns {
@@ -76,14 +205,148 @@ const secondaryHref = ctaSecondaryHref ?? "#servicios";
         align-items: center;
     }
 
+    /* ---- Headline decode ---- */
+    .hero-title :global(.dc-w) {
+        white-space: nowrap;
+    }
+
+    .hero-title :global(.dc-c) {
+        position: relative;
+        display: inline-block;
+    }
+
+    .hero-title :global(.dc-c.is-scrambling) {
+        color: transparent;
+    }
+
+    .hero-title :global(.dc-c.is-scrambling)::after {
+        content: attr(data-g);
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        color: var(--accent-2);
+        font-family: var(--font-mono);
+        font-weight: 400;
+        font-size: 0.62em;
+        align-items: center;
+    }
+
+    /* ---- Annotations: the drafting layer of the botanical plate ---- */
+    .hero-marks {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--fg-faint);
+    }
+
+    .mark {
+        position: absolute;
+        animation: drift 7s ease-in-out infinite alternate;
+    }
+
+    .mark--1 { top: 22%; left: 14%; }
+    .mark--2 { top: 64%; right: 26%; color: #5d5d57; animation-delay: -2s; }
+    .mark--3 { bottom: 12%; left: 36%; animation-delay: -4s; }
+    .mark--4 { top: 14%; right: 38%; animation-delay: -1s; }
+
+    @keyframes drift {
+        from { transform: translate3d(0, -4px, 0); }
+        to { transform: translate3d(3px, 5px, 0); }
+    }
+
+    .guide {
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    .guide--v {
+        top: 8%;
+        bottom: 46%;
+        right: 31%;
+        border-left: 1px dashed var(--border-strong);
+    }
+
+    .guide--h {
+        left: 0;
+        width: 30%;
+        bottom: 40%;
+        border-top: 1px dashed var(--border-strong);
+    }
+
+    /* ---- HUD crosshair ---- */
+    .hero-hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+    }
+
+    .hero-hud[data-on="true"] {
+        opacity: 1;
+    }
+
+    .hud-line {
+        position: absolute;
+        background: none;
+    }
+
+    .hud-line--x {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border-left: 1px dashed rgba(141, 181, 122, 0.28);
+        transform: translateX(var(--hx, -10px));
+    }
+
+    .hud-line--y {
+        left: 0;
+        right: 0;
+        top: 0;
+        border-top: 1px dashed rgba(141, 181, 122, 0.28);
+        transform: translateY(var(--hy, -10px));
+    }
+
+    .hud-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translate(calc(var(--hx, 0px) + 14px), calc(var(--hy, 0px) + 12px));
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+        color: var(--accent-2);
+        white-space: pre;
+    }
+
+    @media (max-width: 900px) {
+        .hero-marks {
+            display: none;
+        }
+    }
+
     @media (max-width: 768px) {
         .hero-section {
+            min-height: clamp(560px, calc(100svh - 69px), 820px);
             padding: var(--space-20) 0 var(--space-16);
+        }
+
+        .hero-art :global(.hero-canvas[data-ready="true"]) {
+            opacity: 0.5;
         }
 
         .hero-btns {
             flex-direction: column;
             align-items: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mark {
+            animation: none;
         }
     }
 </style>

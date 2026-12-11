@@ -391,6 +391,7 @@
   line-height: 1;
   margin-bottom: var(--space-3);
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .ds-metric__label {

@@ -1,0 +1,52 @@
+---
+/**
+ * Canvas that renders botanical illustrations as interactive ASCII.
+ * Fills its positioned parent; decorative only (aria-hidden).
+ */
+import type { LayerSpec } from "../lib/ascii/field";
+
+interface Props {
+    layers: LayerSpec[];
+    fontSize?: number;
+    intro?: boolean;
+    introDuration?: number;
+    interactive?: boolean;
+    shimmer?: boolean;
+    radius?: number;
+    /** id of a HUD element (crosshair + coordinates) to drive */
+    hudId?: string;
+    class?: string;
+}
+
+const { class: className, ...config } = Astro.props;
+---
+
+<canvas
+    class:list={["ascii-field", className]}
+    data-ascii-field={JSON.stringify(config)}
+    aria-hidden="true"></canvas>
+
+<style>
+    .ascii-field {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ascii-field[data-ready="true"] {
+        opacity: 1;
+    }
+</style>
+
+<script>
+    import { createAsciiField, type FieldOptions } from "../lib/ascii/field";
+
+    document.querySelectorAll<HTMLCanvasElement>("canvas[data-ascii-field]").forEach((canvas) => {
+        const config = JSON.parse(canvas.dataset.asciiField || "{}") as FieldOptions & { hudId?: string };
+        const hud = config.hudId ? document.getElementById(config.hudId) : null;
+        createAsciiField(canvas, { ...config, hud });
+    });
+</script>

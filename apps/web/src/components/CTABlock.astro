@@ -1,5 +1,6 @@
 ---
 import { ArrowRight } from "lucide-astro";
+import AsciiField from "./AsciiField.astro";
 
 interface Props {
     title: string;
@@ -27,6 +28,17 @@ const linkAttrs = external ? { target: "_blank", rel: "noopener noreferrer" } : 
 ---
 
 <section class="cta-section ds-section">
+    <div class="cta-art" aria-hidden="true">
+        <AsciiField
+            fontSize={10}
+            introDuration={900}
+            radius={70}
+            layers={[
+                { src: "/ascii/cacao-pod.webp", anchor: "left", height: 0.82, maxWidth: 0.2, origin: [0.5, 1] },
+                { src: "/ascii/avocado-half.webp", anchor: "right", height: 0.82, maxWidth: 0.2, origin: [0.5, 1] },
+            ]}
+        />
+    </div>
     <div class="cta-inner ds-container">
         <h2 class="ds-h2">{title}</h2>
         <p class="ds-body-lg cta-subtitle">{subtitle}</p>
@@ -53,12 +65,29 @@ const linkAttrs = external ? { target: "_blank", rel: "noopener noreferrer" } : 
 
 <style>
     .cta-section {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         border-top: 1px solid var(--border);
         text-align: center;
     }
 
+    /* Cacao on one side, avocado on the other: the name, signed in glyphs. */
+    .cta-art {
+        position: absolute;
+        inset: var(--space-8) clamp(1rem, 6vw, 6rem);
+        z-index: -1;
+    }
+
     .cta-inner {
+        position: relative;
         max-width: 700px;
+    }
+
+    @media (max-width: 900px) {
+        .cta-art {
+            display: none;
+        }
     }
 
     .cta-inner .ds-h2 {
