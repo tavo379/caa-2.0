@@ -35,6 +35,8 @@ export interface FieldOptions {
   /** Intro length in ms (growth spread across the layer). */
   introDuration?: number;
   interactive?: boolean;
+  /** Blow the glyphs away as the field scrolls out of view (hero exit). */
+  scatterOnScroll?: boolean;
   shimmer?: boolean;
   /** Pointer influence radius in px. */
   radius?: number;
@@ -110,6 +112,9 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
   const shimmer = (opts.shimmer ?? true) && !still;
   const introDuration = opts.introDuration ?? 1100;
   const R = opts.radius ?? 90;
+  const scatter = (opts.scatterOnScroll ?? false) && !still;
+  let scatterAmt = 0;
+  let wasScattering = false;
 
   let images: HTMLImageElement[] = [];
   let W = 0;
@@ -133,6 +138,8 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
   let cReveal = new Float32Array(0);
   let cHeat = new Float32Array(0);
   let cGlyph = new Uint8Array(0);
+  let cVx = new Float32Array(0);
+  let cVy = new Float32Array(0);
   let gridIndex = new Int32Array(0);
   let active: number[] = [];
   let isActive = new Uint8Array(0);
@@ -225,6 +232,8 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
     cReveal = new Float32Array(n);
     cHeat = new Float32Array(n);
     cGlyph = new Uint8Array(n);
+    cVx = new Float32Array(n);
+    cVy = new Float32Array(n);
     isActive = new Uint8Array(n);
     active = [];
     gridIndex = new Int32Array(cols * rows).fill(-1);
@@ -275,6 +284,9 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
         const t = Math.min(1, 0.7 * Math.pow(tone, 1.05) + 1.6 * edge);
         cChar[k] = Math.min(RAMP.length - 1, Math.floor(t * RAMP.length));
         cGlyph[k] = (Math.random() * SCRAMBLE.length) | 0;
+        // Scatter velocity: away from the centre and upward, with jitter.
+        cVx[k] = ((col * cw) / W - 0.5) * 1.4 + (Math.random() - 0.5) * 0.7;
+        cVy[k] = -(0.25 + Math.random() * 0.9);
         const o = origins[owner[i]] ?? origins[0];
         const d = Math.hypot(col * cw - o.x, row * ch - o.y) / o.max;
         cReveal[k] = 120 + d * introDuration + Math.random() * 260;
@@ -414,6 +426,19 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
     active = next;
   }
 
+  function renderScatter(s: number, now: number) {
+    ctx!.clearRect(0, 0, W, H);
+    const e = s * s;
+    const tick = Math.floor(now / 60);
+    const fade = 1 - s * 1.05;
+    for (let j = 0; j < n; j++) {
+      const a = cA[j] * fade;
+      if (a < 0.02) continue;
+      const glyph = s > 0.06 && (j + tick) % 4 === 0 ? SCRAMBLE[(j + tick) % SCRAMBLE.length] : RAMP[cChar[j]];
+      drawCell(ctx!, j, glyph, cR[j], cG[j], cB[j], a, cVx[j] * e * W * 0.35, cVy[j] * e * H * 0.55);
+    }
+  }
+
   function frame(now: number) {
     raf = 0;
     if (!visible || document.hidden) return;
@@ -425,7 +450,20 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
         dirty = true;
       }
     } else if (phase === "idle") {
-      renderIdle();
+      if (scatter) {
+        const top = host.getBoundingClientRect().top;
+        scatterAmt = Math.max(0, Math.min(1, -top / (H * 0.75)));
+      }
+      if (scatterAmt > 0.002) {
+        renderScatter(scatterAmt, now);
+        wasScattering = true;
+      } else {
+        if (wasScattering) {
+          wasScattering = false;
+          dirty = true;
+        }
+        renderIdle();
+      }
     }
     schedule();
   }
@@ -544,4 +582,5 @@ export function createAsciiField(canvas: HTMLCanvasElement, opts: FieldOptions) 
   io.observe(host);
 
   document.addEventListener("visibilitychange", schedule);
+  if (scatter) window.addEventListener("scroll", schedule, { passive: true });
 }

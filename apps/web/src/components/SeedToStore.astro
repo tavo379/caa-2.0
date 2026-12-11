@@ -1,0 +1,467 @@
+---
+/**
+ * Pinned scroll story: a cacao seed grows into a storefront. Each step maps
+ * a botanical frame (rendered as ASCII and morphed on scroll) to a service.
+ */
+import { ArrowUpRight } from "lucide-astro";
+import { getLocalizedPath, type Lang } from "../lib/i18n/paths";
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const base = getLocalizedPath(lang, "services");
+
+const copy = {
+    es: {
+        title: "De la semilla a la tienda",
+        rail: "Pasos",
+        more: "Ver servicio",
+        steps: [
+            {
+                label: "Semilla",
+                title: "Todo empieza con tu negocio",
+                desc: "Antes de escribir código entendemos tu modelo, tus clientes y tus números. La estrategia define qué construimos.",
+                href: getLocalizedPath(lang, "contact"),
+                cta: "Cuéntanos tu proyecto",
+            },
+            {
+                label: "Estructura",
+                title: "Desarrollo Web y CMS",
+                desc: "Sitios corporativos, portafolios y landing pages construidos para rendir. Rápidos, limpios y fáciles de manejar para tu equipo.",
+                href: `${base}/web-development`,
+            },
+            {
+                label: "Tienda",
+                title: "Desarrollo E-commerce",
+                desc: "Tiendas Shopify construidas para vender: temas custom, checkout optimizado y arquitectura headless cuando hace falta.",
+                href: `${base}/ecommerce-engineering`,
+            },
+            {
+                label: "Raíces",
+                title: "HubSpot y Automatización",
+                desc: "CRM, automatización de marketing y la integración que conecta tu sitio web con tu pipeline de ventas.",
+                href: `${base}/hubspot-automation`,
+            },
+            {
+                label: "Cosecha",
+                title: "Crecimiento medible",
+                desc: "Después del lanzamiento auditamos checkout, pixels y conversiones para que tus reportes muestren lo que realmente vendes.",
+                href: `${base}/auditoria-checkout-tracking`,
+            },
+        ],
+    },
+    en: {
+        title: "From seed to storefront",
+        rail: "Steps",
+        more: "View service",
+        steps: [
+            {
+                label: "Seed",
+                title: "It starts with your business",
+                desc: "Before writing code we learn your model, your customers and your numbers. Strategy decides what we build.",
+                href: getLocalizedPath(lang, "contact"),
+                cta: "Tell us about your project",
+            },
+            {
+                label: "Structure",
+                title: "Web Development & CMS",
+                desc: "Corporate websites, portfolios and landing pages built for performance. Fast, clean and easy for your team to manage.",
+                href: `${base}/web-development`,
+            },
+            {
+                label: "Store",
+                title: "E-commerce Development",
+                desc: "Shopify stores built to sell: custom themes, optimized checkout and headless architecture when it's needed.",
+                href: `${base}/ecommerce-engineering`,
+            },
+            {
+                label: "Roots",
+                title: "HubSpot & Automation",
+                desc: "CRM, marketing automation and the integration that connects your website to your sales pipeline.",
+                href: `${base}/hubspot-automation`,
+            },
+            {
+                label: "Harvest",
+                title: "Measurable growth",
+                desc: "After launch we audit checkout, pixels and conversions so your reports show what you actually sell.",
+                href: `${base}/checkout-tracking-audit`,
+            },
+        ],
+    },
+}[lang];
+
+const frames = ["01-seed", "02-pod-open", "03-bag", "04-roots", "05-tree"].map((f) => `/ascii/seq/${f}.webp`);
+---
+
+<section
+    class="story ds-section--border-b"
+    id="servicios"
+    aria-labelledby="story-title"
+    data-story
+    data-frames={JSON.stringify(frames)}
+    style={`--steps:${copy.steps.length}`}>
+    <div class="story__pin">
+        <div class="story__inner ds-container">
+            <div class="story__text">
+                <h2 class="ds-h2 story__title" id="story-title">{copy.title}</h2>
+
+                <div class="story__steps">
+                    {
+                        copy.steps.map((step, i) => (
+                            <article class="story__step" data-step={i} aria-hidden={i === 0 ? "false" : "true"}>
+                                <h3 class="story__step-title">{step.title}</h3>
+                                <p class="story__step-desc">{step.desc}</p>
+                                <a href={step.href} class="story__link" tabindex={i === 0 ? 0 : -1}>
+                                    {step.cta ?? copy.more}
+                                    <ArrowUpRight size={16} strokeWidth={1.75} />
+                                </a>
+                            </article>
+                        ))
+                    }
+                </div>
+
+                <nav class="story__rail" aria-label={copy.rail}>
+                    {
+                        copy.steps.map((step, i) => (
+                            <button type="button" class="story__tick" data-goto={i} aria-current={i === 0 ? "step" : undefined}>
+                                <span class="story__tick-bar" aria-hidden="true" />
+                                <span class="story__tick-label">{step.label}</span>
+                            </button>
+                        ))
+                    }
+                </nav>
+            </div>
+
+            <div class="story__stage" aria-hidden="true">
+                <canvas class="story__canvas"></canvas>
+                <span class="story__corner story__corner--tl"></span>
+                <span class="story__corner story__corner--br"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .story {
+        position: relative;
+        /* One viewport of scroll per step; the pin holds the stage in place. */
+        height: calc(var(--steps) * 85svh + 15svh);
+        background-color: var(--bg);
+    }
+
+    .story__pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .story__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+    }
+
+    .story__title {
+        margin-bottom: var(--space-10);
+        max-width: 14ch;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    /* Steps share one grid cell and crossfade. */
+    .story__steps {
+        display: grid;
+        min-height: 13.5rem;
+    }
+
+    .story__step {
+        grid-area: 1 / 1;
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(3px);
+        transition:
+            opacity 260ms ease-out,
+            transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+            filter 260ms ease-out;
+        pointer-events: none;
+    }
+
+    .story__step[aria-hidden="false"] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        pointer-events: auto;
+    }
+
+    .story__step-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+        font-weight: var(--font-medium);
+        letter-spacing: -0.01em;
+        color: var(--fg);
+        margin-bottom: var(--space-4);
+    }
+
+    .story__step-desc {
+        max-width: 44ch;
+        margin: 0 0 var(--space-6);
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+        color: #a9a69f;
+    }
+
+    .story__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+        font-weight: var(--font-semibold);
+        color: var(--accent-2);
+        text-decoration: underline;
+        text-decoration-color: rgba(141, 181, 122, 0.35);
+        text-underline-offset: 0.3em;
+        transition: text-decoration-color 160ms ease-out;
+    }
+
+    .story__link:hover {
+        text-decoration-color: currentColor;
+    }
+
+    /* ---- Step rail ---- */
+    .story__rail {
+        display: flex;
+        gap: var(--space-2);
+        margin-top: var(--space-12);
+    }
+
+    .story__tick {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-2) 0;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-align: left;
+        color: var(--fg-faint);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease-out;
+    }
+
+    .story__tick-bar {
+        display: block;
+        height: 2px;
+        background-color: var(--border-strong);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .story__tick-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: var(--accent-2);
+        transform-origin: 0 50%;
+        transform: scaleX(var(--fill, 0));
+    }
+
+    .story__tick:hover,
+    .story__tick[aria-current="step"] {
+        color: var(--fg);
+    }
+
+    /* ---- Stage ---- */
+    .story__stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        max-height: 78svh;
+        justify-self: center;
+    }
+
+    .story__canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        opacity: 0;
+        transition: opacity 400ms ease-out;
+    }
+
+    .story__canvas[data-ready="true"] {
+        opacity: 1;
+    }
+
+    /* Drafting corners frame the specimen like a plate. */
+    .story__corner {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-color: var(--border-strong);
+        border-style: solid;
+        border-width: 0;
+    }
+
+    .story__corner--tl {
+        top: 0;
+        left: 0;
+        border-top-width: 1px;
+        border-left-width: 1px;
+    }
+
+    .story__corner--br {
+        right: 0;
+        bottom: 0;
+        border-right-width: 1px;
+        border-bottom-width: 1px;
+    }
+
+    @media (max-width: 900px) {
+        .story {
+            height: calc(var(--steps) * 80svh + 20svh);
+        }
+
+        .story__pin {
+            align-items: flex-start;
+            padding-top: calc(69px + var(--space-6));
+        }
+
+        .story__inner {
+            grid-template-columns: 1fr;
+            gap: var(--space-6);
+        }
+
+        .story__stage {
+            order: -1;
+            width: min(100%, 44svh);
+        }
+
+        .story__title {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-4);
+            max-width: none;
+        }
+
+        .story__steps {
+            min-height: 12rem;
+        }
+
+        .story__step-desc {
+            font-size: var(--text-base);
+            margin-bottom: var(--space-4);
+        }
+
+        .story__rail {
+            margin-top: var(--space-4);
+        }
+
+        .story__tick-label {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .story__step {
+            transform: none;
+            filter: none;
+            transition: opacity 120ms linear;
+        }
+    }
+</style>
+
+<script>
+    import { createAsciiMorph } from "../lib/ascii/morph";
+
+    const section = document.querySelector<HTMLElement>("[data-story]");
+    if (section) {
+        const canvas = section.querySelector<HTMLCanvasElement>(".story__canvas")!;
+        const steps = Array.from(section.querySelectorAll<HTMLElement>("[data-step]"));
+        const ticks = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-goto]"));
+        const frames = JSON.parse(section.dataset.frames || "[]") as string[];
+        const last = frames.length - 1;
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let morph: Awaited<ReturnType<typeof createAsciiMorph>> = null;
+        let active = -1;
+
+        // Raw scroll position through the section, in "step" units [0, last].
+        const rawProgress = () => {
+            const rect = section.getBoundingClientRect();
+            const travel = section.offsetHeight - window.innerHeight;
+            return Math.max(0, Math.min(1, -rect.top / Math.max(1, travel))) * last;
+        };
+
+        // Each step rests for the first 30% of its slot, then morphs to the next.
+        const shaped = (u: number) => {
+            const i = Math.min(last - 1, Math.floor(u));
+            const local = u - i;
+            const t = Math.max(0, Math.min(1, (local - 0.3) / 0.7));
+            return u >= last ? last : i + t;
+        };
+
+        const setActive = (i: number) => {
+            if (i === active) return;
+            active = i;
+            steps.forEach((el, k) => {
+                const on = k === i;
+                el.setAttribute("aria-hidden", on ? "false" : "true");
+                el.querySelector("a")?.setAttribute("tabindex", on ? "0" : "-1");
+            });
+            ticks.forEach((el, k) => (k === i ? el.setAttribute("aria-current", "step") : el.removeAttribute("aria-current")));
+        };
+
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const u = rawProgress();
+            let p = shaped(u);
+            if (still) p = Math.round(p);
+            morph?.setProgress(p);
+            setActive(Math.min(last, Math.round(p)));
+            ticks.forEach((el, k) => {
+                const fill = Math.max(0, Math.min(1, u - k + 1));
+                el.style.setProperty("--fill", (k === 0 ? 1 : fill).toFixed(3));
+            });
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+
+        // Load frames shortly before the story scrolls into view.
+        const io = new IntersectionObserver(
+            async (entries) => {
+                if (!entries.some((e) => e.isIntersecting)) return;
+                io.disconnect();
+                morph = await createAsciiMorph(canvas, frames);
+                update();
+            },
+            { rootMargin: "600px 0px" },
+        );
+        io.observe(section);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+
+        // Rail buttons jump to the resting point of each step.
+        ticks.forEach((tick) =>
+            tick.addEventListener("click", () => {
+                const i = Number(tick.dataset.goto);
+                const travel = section.offsetHeight - window.innerHeight;
+                const top = section.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({ top: top + (i / last) * travel + 2, behavior: still ? "auto" : "smooth" });
+            }),
+        );
+    }
+</script>
