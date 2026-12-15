@@ -1,6 +1,7 @@
 'use client'
 
 import logo from '@repo/ui/brand/caa-logo.svg'
+import { AsciiLoader } from '@/components/AsciiLoader'
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -159,7 +160,7 @@ function LoginForm() {
 
 export default function LoginPage() {
     return (
-        <Suspense fallback={<div className="login-container"><div className="loading"><div className="spinner"></div></div></div>}>
+        <Suspense fallback={<div className="login-container"><AsciiLoader /></div>}>
             <LoginForm />
         </Suspense>
     )

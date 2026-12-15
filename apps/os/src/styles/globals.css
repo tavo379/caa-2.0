@@ -686,6 +686,41 @@ a:hover {
   to { transform: rotate(360deg); }
 }
 
+/* Brand loader: a small field of ASCII glyphs that swells like the website's
+   botanical art. Color runs cacao -> avocado across the columns. */
+.ascii-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ascii-loader-art {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.05;
+  letter-spacing: 0.18em;
+}
+
+.ascii-loader-row {
+  display: block;
+}
+
+.ascii-loader-row span {
+  color: color-mix(in oklab, var(--accent), var(--accent-2) calc(var(--i) * 100%));
+}
+
+.ascii-loader-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: pre;
+}
+
 /* =============================================================================
    UTILITIES
    ============================================================================= */
