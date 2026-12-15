@@ -7,8 +7,8 @@
  *
  * Documenta: tokens, tipografía, espaciado, colores y todos los componentes.
  */
-import "../styles/theme.css";
-import "../styles/ds.css";
+import "@repo/ui/styles/index.css";
+import faviconUrl from "@repo/ui/brand/favicon.svg?no-inline";
 import { ArrowRight } from "lucide-astro";
 ---
 
@@ -18,13 +18,7 @@ import { ArrowRight } from "lucide-astro";
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap"
-            rel="stylesheet"
-        />
+        <link rel="icon" type="image/svg+xml" href={faviconUrl} />
         <title>Design System — Cacao & Avocado</title>
     </head>
 
@@ -170,11 +164,11 @@ import { ArrowRight } from "lucide-astro";
                     <div class="ds-doc-font-row">
                         <div>
                             <code class="ds-doc-token">--font-display</code>
-                            <p style="font-family:var(--font-display);font-size:var(--text-2xl);margin-top:var(--space-2)">Space Grotesk — Headings, Display</p>
+                            <p style="font-family:var(--font-display);font-size:var(--text-2xl);margin-top:var(--space-2)">Clash Display — Headings, Display</p>
                         </div>
                         <div>
                             <code class="ds-doc-token">--font-body</code>
-                            <p style="font-family:var(--font-body);font-size:var(--text-2xl);margin-top:var(--space-2)">Inter — Body, UI text</p>
+                            <p style="font-family:var(--font-body);font-size:var(--text-2xl);margin-top:var(--space-2)">Satoshi — Body, UI text</p>
                         </div>
                         <div>
                             <code class="ds-doc-token">--font-mono</code>

@@ -1,0 +1,115 @@
+/* =============================================================================
+   CACAO & AVOCADO — DESIGN SYSTEM TOKENS
+   ============================================================================= */
+
+:root {
+  /* ===== COLORS ===== */
+  --bg:            #111111;
+  --bg-subtle:     #191919;
+  --surface:       #222222;
+  --border:        #2A2A2A;
+  --border-strong: #3D3D3D;
+
+  --fg:            #F0EDE8;
+  --fg-muted:      #888880;
+  --fg-faint:      #444440;
+  --fg-icon:       #656565;
+
+  --accent:        #E8724D;
+  --accent-hover:  #F5845E;
+  --accent-muted:  rgba(232, 114, 77, 0.12);
+
+  /* Avocado: secondary accent, sampled from the botanical illustrations */
+  --accent-2:       #8DB57A;
+  --accent-2-muted: rgba(141, 181, 122, 0.14);
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  4rem;
+  --text-7xl:  5.5rem;
+
+  --font-light:     300;
+  --font-normal:    400;
+  --font-medium:    500;
+  --font-semibold:  600;
+  --font-bold:      700;
+  --font-extrabold: 800;
+
+  --leading-none:    1;
+  --leading-tight:   1.1;
+  --leading-snug:    1.3;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.8;
+
+  /* ===== SPACING (4px grid) ===== */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ===== BORDERS ===== */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-full: 9999px;
+
+  /* ===== TRANSITIONS ===== */
+  --ease:      200ms ease;
+  --ease-slow: 400ms ease;
+
+  /* ===== LAYOUT ===== */
+  --container-width: 1200px;
+  --section-py:      5rem;
+  --section-px:      1.5rem;
+
+  /* ===== SHADOWS (dark context) ===== */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  /* ===== Z-INDEX ===== */
+  --z-nav:     50;
+  --z-modal:   100;
+  --z-tooltip: 200;
+
+  /* ===== LEGACY ALIASES (backward compat) ===== */
+  --color-primary:    var(--bg);
+  --color-secondary:  var(--accent);
+  --color-accent:     var(--accent);
+  --color-bg:         var(--bg);
+  --color-surface:    var(--surface);
+  --color-text:       var(--fg);
+  --color-text-muted: var(--fg-muted);
+  --color-border:     var(--border);
+  --font-sans:        var(--font-body);
+  --border-width:     1px;
+  --border-style:     solid;
+  --transition-base:  var(--ease);
+
+  /* Shadows legacy */
+  --shadow-xl: var(--shadow-lg);
+
+  /* Container legacy */
+  --container-xl: var(--container-width);
+}

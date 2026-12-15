@@ -2,6 +2,7 @@
 import { ui } from "../i18n/ui";
 import { getLocalizedPath, type Lang } from "../lib/i18n/paths";
 import AsciiField from "./AsciiField.astro";
+import logoUrl from "@repo/ui/brand/caa-logo.svg?url";
 
 const { lang = "es" } = Astro.props as { lang?: Lang };
 const currentLang: Lang = lang;
@@ -20,7 +21,7 @@ const t = ui[currentLang];
     <div class="footer-inner ds-container">
         <div class="footer-brand">
             <a href={`/${currentLang}`} class="footer-logo">
-                <img src="/caa-logo.svg" alt="Cacao & Avocado" />
+                <img src={logoUrl} alt="Cacao & Avocado" />
             </a>
             <p class="footer-tagline">
                 {
