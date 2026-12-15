@@ -188,7 +188,7 @@ const frames = ["01-seed", "02-pod-open", "03-bag", "04-roots", "05-tree"].map((
         filter: blur(3px);
         transition:
             opacity 260ms ease-out,
-            transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 420ms var(--ease-out-expo),
             filter 260ms ease-out;
         pointer-events: none;
     }
@@ -214,7 +214,7 @@ const frames = ["01-seed", "02-pod-open", "03-bag", "04-roots", "05-tree"].map((
         margin: 0 0 var(--space-6);
         font-size: var(--text-lg);
         line-height: var(--leading-normal);
-        color: #a9a69f;
+        color: var(--fg-soft);
     }
 
     .story__link {
@@ -251,7 +251,7 @@ const frames = ["01-seed", "02-pod-open", "03-bag", "04-roots", "05-tree"].map((
         border: 0;
         cursor: pointer;
         text-align: left;
-        color: var(--fg-faint);
+        color: var(--fg-muted);
         font-family: var(--font-mono);
         font-size: 0.6875rem;
         letter-spacing: 0.04em;

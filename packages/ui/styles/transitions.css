@@ -15,7 +15,7 @@
 }
 
 ::view-transition-new(root) {
-  animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both vt-in;
+  animation: 380ms var(--ease-out-expo) both vt-in;
 }
 
 @keyframes vt-out {

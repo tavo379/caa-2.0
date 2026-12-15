@@ -10,8 +10,12 @@
   --border:        #2A2A2A;
   --border-strong: #3D3D3D;
 
+  --fg-strong:     #FFFFFF;
   --fg:            #F0EDE8;
-  --fg-muted:      #888880;
+  --fg-soft:       #A9A69F;
+  /* Lowest text tone: 4.5:1 or better on --bg, --bg-subtle and --surface */
+  --fg-muted:      #8F8F87;
+  /* Decoration only (rules, marks, glyph texture). Fails AA: never for text. */
   --fg-faint:      #444440;
   --fg-icon:       #656565;
 
@@ -77,6 +81,7 @@
   /* ===== TRANSITIONS ===== */
   --ease:      200ms ease;
   --ease-slow: 400ms ease;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ===== LAYOUT ===== */
   --container-width: 1200px;

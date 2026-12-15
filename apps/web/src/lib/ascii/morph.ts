@@ -7,7 +7,8 @@
  * The caller drives it with a continuous progress value in [0, frames - 1].
  */
 
-const MONO = 'ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace';
+import { MONO } from "./font";
+
 const RAMP = ".,:;+*#%$@";
 const SCRAMBLE = "$@#%&*+=<>{}[]/\\|01;:";
 const THRESHOLD = 0.09;
