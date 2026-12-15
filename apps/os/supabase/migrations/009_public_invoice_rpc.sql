@@ -1,16 +1,16 @@
 -- =============================================================================
--- PASO 1 DE 2 (aditivo, no rompe nada): acceso público a UNA factura por token.
+-- STEP 1 OF 2 (additive, breaks nothing): public access to ONE invoice by token.
 --
--- Problema: las políticas "Public can view ..." de 002 y 006 usan
--- `public_token IS NOT NULL`, y public_token tiene DEFAULT en todas las filas.
--- Resultado: cualquiera con la clave publicable (que viaja al navegador) puede
--- listar TODAS las facturas, clientes, ítems y user_settings por REST.
+-- Problem: the "Public can view ..." policies in 002 and 006 use
+-- `public_token IS NOT NULL`, and public_token has a DEFAULT on every row.
+-- Result: anyone holding the publishable key (which ships to the browser) can
+-- list ALL invoices, clients, items and user_settings over REST.
 --
--- Solución: el público ya no lee tablas. Llama a esta función, que devuelve
--- solo la factura cuyo token conoce, con los campos que muestra el PDF.
+-- Fix: the public no longer reads tables. It calls this function, which returns
+-- only the invoice whose token the caller knows, with the fields the PDF shows.
 --
--- Orden: 1) correr este archivo  2) desplegar apps/os  3) correr 010.
--- Run en Supabase SQL Editor.
+-- Order: 1) run this file  2) deploy apps/os  3) run 010.
+-- Run in the Supabase SQL Editor.
 -- =============================================================================
 
 CREATE OR REPLACE FUNCTION public.get_public_invoice(p_token TEXT)

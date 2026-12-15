@@ -1,11 +1,11 @@
 -- =============================================================================
--- PASO 2 DE 2: cerrar la lectura anónima de tablas.
+-- STEP 2 OF 2: close anonymous table reads.
 --
--- Correr SOLO después de:
---   1) haber corrido 009_public_invoice_rpc.sql, y
---   2) tener desplegada la versión de apps/os que usa get_public_invoice().
--- Si se corre antes, /i/[token] y /api/pdf dejan de mostrar facturas.
--- Run en Supabase SQL Editor.
+-- Run ONLY after:
+--   1) 009_public_invoice_rpc.sql has been run, and
+--   2) the apps/os version that uses get_public_invoice() is deployed.
+-- If run earlier, /i/[token] and /api/pdf stop showing invoices.
+-- Run in the Supabase SQL Editor.
 -- =============================================================================
 
 DROP POLICY IF EXISTS "Public can view invoice by token" ON public.invoices;
@@ -13,8 +13,8 @@ DROP POLICY IF EXISTS "Public can view client for invoice" ON public.clients;
 DROP POLICY IF EXISTS "Public can view invoice items by token" ON public.invoice_items;
 DROP POLICY IF EXISTS "Public can view settings for shared invoices" ON public.user_settings;
 
--- lab_kv (apps/lab /viaje): antes cualquier anónimo podía leer, crear, pisar o
--- borrar CUALQUIER clave. Ahora solo la clave que usa el tracker de viaje.
+-- lab_kv (apps/lab /viaje): any anonymous caller could read, create, overwrite
+-- or delete ANY key. Now only the key the trip tracker uses.
 DROP POLICY IF EXISTS "lab_kv anon select" ON public.lab_kv;
 DROP POLICY IF EXISTS "lab_kv anon insert" ON public.lab_kv;
 DROP POLICY IF EXISTS "lab_kv anon update" ON public.lab_kv;
@@ -34,6 +34,6 @@ CREATE POLICY "lab_kv anon update" ON public.lab_kv
 CREATE POLICY "lab_kv anon delete" ON public.lab_kv
   FOR DELETE TO anon USING (key = 'tracker-viaje-europa-2026');
 
--- Verificación (debe dar 0 filas en las cuatro, ejecutado como anon):
+-- Verification (must return 0 rows for all four, run as anon):
 --   curl "$SUPABASE_URL/rest/v1/invoices?select=id" -H "apikey: $KEY"
---   ídem clients, invoice_items, user_settings.
+--   same for clients, invoice_items, user_settings.
