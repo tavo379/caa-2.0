@@ -1,10 +1,10 @@
-import { createAdminClient } from '@/lib/supabase/server'
+import { createAnonClient } from '@/lib/supabase/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // Pings Supabase daily so the free-tier project doesn't pause after 7 days of inactivity.
-// The endpoint only runs a trivial read, so auth is enforced only when CRON_SECRET is set.
+// The endpoint only runs a trivial read (RLS returns 0 rows to anon; the query still wakes the DB), so auth is enforced only when CRON_SECRET is set.
 // (Previously a missing CRON_SECRET made every cron call return 401 and Supabase was never hit.)
 export async function GET(request: Request) {
     const secret = process.env.CRON_SECRET
@@ -12,7 +12,7 @@ export async function GET(request: Request) {
         return new Response('Unauthorized', { status: 401 })
     }
 
-    const supabase = createAdminClient()
+    const supabase = createAnonClient()
     const { error } = await supabase.from('clients').select('id').limit(1)
 
     if (error) {

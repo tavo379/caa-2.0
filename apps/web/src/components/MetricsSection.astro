@@ -39,7 +39,7 @@ const metrics = [
                 metrics.map((m) => (
                     <div class="ds-metric">
                         <div class="ds-metric__arrow" aria-hidden="true">↑</div>
-                        <div class="ds-metric__number">{m.number}</div>
+                        <div class="ds-metric__number" data-count>{m.number}</div>
                         <div class="ds-metric__label">{m.label}</div>
                     </div>
                 ))
@@ -47,3 +47,45 @@ const metrics = [
         </div>
     </div>
 </section>
+
+<script>
+    // Count metrics up from zero the first time they scroll into view.
+    // The final value is in the HTML, so no-JS and reduced motion see it as-is.
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!still && els.length) {
+        const ease = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const el = entry.target as HTMLElement;
+                    io.unobserve(el);
+                    const [, num, suffix] = el.dataset.final!.match(/^(\d+)(.*)$/)!;
+                    const target = Number(num);
+                    const t0 = performance.now();
+                    const dur = 900 + Math.min(target, 100) * 6;
+                    const step = (now: number) => {
+                        const t = Math.min(1, (now - t0) / dur);
+                        el.textContent = `${Math.round(target * ease(t))}${suffix}`;
+                        if (t < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                }
+            },
+            { threshold: 0.6 },
+        );
+
+        for (const el of els) {
+            const value = el.textContent?.trim() ?? "";
+            if (!/^\d+/.test(value)) continue;
+            el.dataset.final = value;
+            // Only prime numbers that are still below the fold, to avoid a visible jump.
+            if (el.getBoundingClientRect().top > window.innerHeight) {
+                el.textContent = value.replace(/^\d+/, "0");
+                io.observe(el);
+            }
+        }
+    }
+</script>

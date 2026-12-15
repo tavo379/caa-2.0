@@ -1,6 +1,7 @@
 ---
 import { ui } from "../i18n/ui";
 import { getLocalizedPath, type Lang } from "../lib/i18n/paths";
+import AsciiField from "./AsciiField.astro";
 
 const { lang = "es" } = Astro.props as { lang?: Lang };
 const currentLang: Lang = lang;
@@ -8,6 +9,14 @@ const t = ui[currentLang];
 ---
 
 <footer class="site-footer">
+    <div class="footer-flora" aria-hidden="true">
+        <AsciiField
+            fontSize={8}
+            introDuration={1000}
+            radius={80}
+            layers={[{ src: "/ascii/footer-strip.webp", anchor: "bottom", height: 1, repeatX: true, origin: [0.5, 1] }]}
+        />
+    </div>
     <div class="footer-inner ds-container">
         <div class="footer-brand">
             <a href={`/${currentLang}`} class="footer-logo">
@@ -44,7 +53,15 @@ const t = ui[currentLang];
     .site-footer {
         background-color: var(--bg);
         border-top: 1px solid var(--border);
-        padding: var(--space-16) 0 var(--space-8);
+        padding: 0 0 var(--space-8);
+    }
+
+    .footer-flora {
+        position: relative;
+        height: clamp(140px, 16vw, 240px);
+        margin-bottom: var(--space-12);
+        border-bottom: 1px dashed var(--border);
+        opacity: 0.75;
     }
 
     .footer-inner {

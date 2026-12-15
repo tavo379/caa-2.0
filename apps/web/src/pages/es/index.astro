@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
-import Services from "../../components/Services.astro";
+import SeedToStore from "../../components/SeedToStore.astro";
 import AuditBanner from "../../components/AuditBanner.astro";
 import ProjectsHome from "../../components/ProjectsHome.astro";
 import MetricsSection from "../../components/MetricsSection.astro";
@@ -29,16 +29,7 @@ const description =
             ctaSecondaryHref="#servicios"
             lang={lang}
         />
-        <Services
-            title={t["services.title"]}
-            shopifyTitle="Desarrollo E-commerce"
-            shopifyDesc="Tiendas Shopify y WooCommerce construidas para vender. Desde desarrollo de temas custom y optimización de checkout hasta arquitectura headless — creamos experiencias de e-commerce que generan ingresos, no solo visitas."
-            hubspotTitle="HubSpot y Automatización"
-            hubspotDesc="Desarrollo HubSpot CMS, configuración de CRM y automatización de marketing que conecta tu sitio web con tu pipeline de ventas. Construimos la parte técnica para que tu equipo pueda enfocarse en cerrar negocios."
-            webTitle="Desarrollo Web y CMS"
-            webDesc="Sitios corporativos, portafolios creativos y landing pages construidos para rendir. Rápidos, limpios y fáciles de manejar para tu equipo — ya seas una firma de arquitectura en Medellín o una startup en Miami."
-            lang={lang}
-        />
+        <SeedToStore lang={lang} />
         <AuditBanner
             label="Auditoría de precio fijo · USD 800"
             title="Tu tienda puede estar vendiendo más de lo que tus reportes muestran"

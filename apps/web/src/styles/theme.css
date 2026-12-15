@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 /* =============================================================================
    CACAO & AVOCADO — DESIGN SYSTEM TOKENS
    ============================================================================= */
@@ -19,10 +21,14 @@
   --accent-hover:  #F5845E;
   --accent-muted:  rgba(232, 114, 77, 0.12);
 
+  /* Avocado: secondary accent, sampled from the botanical illustrations */
+  --accent-2:       #8DB57A;
+  --accent-2-muted: rgba(141, 181, 122, 0.14);
+
   /* ===== TYPOGRAPHY ===== */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
@@ -195,3 +201,59 @@ ul, ol {
 .font-bold    { font-weight: var(--font-bold); }
 .font-medium  { font-weight: var(--font-medium); }
 .text-muted   { color: var(--fg-muted); }
+
+/* =============================================================================
+   BROWSER SURFACES
+   ============================================================================= */
+
+::selection {
+  background-color: var(--accent-2);
+  color: var(--bg);
+}
+
+html {
+  scrollbar-color: var(--border-strong) var(--bg);
+  caret-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* =============================================================================
+   PAGE TRANSITIONS (cross-document View Transitions, no JS)
+   ============================================================================= */
+
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both vt-in;
+}
+
+@keyframes vt-out {
+  to { opacity: 0; filter: blur(4px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) { animation: 120ms linear both vt-fade-out; }
+  ::view-transition-new(root) { animation: 160ms linear both vt-fade-in; }
+}
+
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
