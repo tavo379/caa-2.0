@@ -2,6 +2,14 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { createClient } from '@/lib/supabase/server'
 
+const escapeHtml = (value: unknown) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
 export async function POST(request: NextRequest) {
   try {
     // Initialize Resend lazily to avoid build-time errors
@@ -65,15 +73,15 @@ export async function POST(request: NextRequest) {
             <h1 style="color: #0f172a; margin: 0;">Cacao & Avocado</h1>
           </div>
           
-          <p>Hola ${invoice.client.name},</p>
+          <p>Hola ${escapeHtml(invoice.client.name)},</p>
           
-          <p>Te enviamos la factura <strong>${invoice.invoice_number}</strong> por un total de <strong>${formatCurrency(invoice.total)}</strong>.</p>
+          <p>Te enviamos la factura <strong>${escapeHtml(invoice.invoice_number)}</strong> por un total de <strong>${formatCurrency(invoice.total)}</strong>.</p>
           
           <div style="background: #f8fafc; border-radius: 8px; padding: 20px; margin: 30px 0;">
             <table style="width: 100%;">
               <tr>
                 <td style="color: #64748b;">Número de factura:</td>
-                <td style="text-align: right; font-weight: 600;">${invoice.invoice_number}</td>
+                <td style="text-align: right; font-weight: 600;">${escapeHtml(invoice.invoice_number)}</td>
               </tr>
               <tr>
                 <td style="color: #64748b;">Fecha de emisión:</td>
@@ -93,7 +101,7 @@ export async function POST(request: NextRequest) {
           </div>
           
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${publicUrl}" style="display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+            <a href="${escapeHtml(publicUrl)}" style="display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">
               Ver Factura Completa
             </a>
           </div>

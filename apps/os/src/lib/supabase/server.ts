@@ -28,8 +28,9 @@ export async function createClient() {
     )
 }
 
-// Client for public access (non-authenticated routes)
-export function createAdminClient() {
+// Cliente SIN sesión (rol anon) para rutas públicas. No es un cliente admin:
+// usa la clave publicable y queda sujeto a RLS.
+export function createAnonClient() {
     return createServerClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,

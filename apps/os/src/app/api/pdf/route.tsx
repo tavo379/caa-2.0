@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { renderToBuffer } from '@react-pdf/renderer'
-import { createAdminClient } from '@/lib/supabase/server'
+import { fetchPublicInvoice } from '@/lib/supabase/public-invoice'
 import { InvoicePdf } from '@/lib/pdf/InvoicePdf'
 
 export const runtime = 'nodejs'
@@ -19,33 +19,17 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: 'Token required' }, { status: 400 })
         }
 
-        const supabase = createAdminClient()
+        const data = await fetchPublicInvoice(token)
 
-        const { data: invoice, error } = await supabase
-            .from('invoices')
-            .select(`
-                *,
-                client:clients(*),
-                items:invoice_items(*)
-            `)
-            .eq('public_token', token)
-            .single()
-
-        if (error || !invoice) {
+        if (!data) {
             return NextResponse.json({ error: 'Invoice not found' }, { status: 404 })
         }
 
-        const sortedItems =
-            invoice.items?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []
-
-        const { data: settings } = await supabase
-            .from('user_settings')
-            .select('*')
-            .eq('user_id', invoice.user_id)
-            .single()
+        // Los ítems ya vienen ordenados por sort_order desde get_public_invoice.
+        const invoice = { ...data.invoice, client: data.client }
 
         const buffer = await renderToBuffer(
-            <InvoicePdf invoice={invoice} items={sortedItems} settings={settings} />
+            <InvoicePdf invoice={invoice} items={data.items} settings={data.settings} />
         )
 
         const filename = `Factura-${invoice.invoice_number}.pdf`
@@ -59,6 +43,6 @@ export async function GET(request: NextRequest) {
         })
     } catch (error: any) {
         console.error('PDF generation error:', error)
-        return NextResponse.json({ error: error.message }, { status: 500 })
+        return NextResponse.json({ error: 'No se pudo generar el PDF' }, { status: 500 })
     }
 }

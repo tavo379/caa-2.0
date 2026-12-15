@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { createAdminClient } from '@/lib/supabase/server'
+import { fetchPublicInvoice } from '@/lib/supabase/public-invoice'
 import { es } from '@/i18n/es'
 
 export const dynamic = 'force-dynamic'
@@ -11,33 +11,21 @@ interface PublicInvoicePageProps {
 export default async function PublicInvoicePage({ params }: PublicInvoicePageProps) {
     const { token } = await params
 
-    // Use admin client to bypass RLS for public access
-    const supabase = createAdminClient()
-
     // Solo validamos el token y leemos lo mínimo para el título.
     // El documento se renderiza con el MISMO PDF que se descarga (/api/pdf),
     // así el visor es idéntico a la descarga byte por byte.
-    const { data: invoice, error } = await supabase
-        .from('invoices')
-        .select('invoice_number, user_id, public_token')
-        .eq('public_token', token)
-        .single()
+    const data = await fetchPublicInvoice(token)
 
-    if (error || !invoice) {
+    if (!data) {
         notFound()
     }
 
-    const inv = invoice as any
+    const inv = data.invoice
+    const businessName = data.settings?.business_name || 'Cacao & Avocado'
 
-    const { data: settings } = await supabase
-        .from('user_settings')
-        .select('business_name')
-        .eq('user_id', inv.user_id)
-        .single()
-    const businessName = settings?.business_name || 'Cacao & Avocado'
-
-    const pdfInline = `/api/pdf?token=${inv.public_token}&disposition=inline`
-    const pdfDownload = `/api/pdf?token=${inv.public_token}`
+    const safeToken = encodeURIComponent(token)
+    const pdfInline = `/api/pdf?token=${safeToken}&disposition=inline`
+    const pdfDownload = `/api/pdf?token=${safeToken}`
 
     return (
         <html lang="es">
