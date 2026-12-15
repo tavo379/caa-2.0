@@ -6,6 +6,7 @@ import {
     Image,
     StyleSheet,
 } from '@react-pdf/renderer'
+import { document as doc } from '@repo/ui/tokens'
 
 interface PdfItem {
     description: string
@@ -42,9 +43,9 @@ interface PdfSettings {
     legal_disclaimer?: string | null
 }
 
-const INK = '#0f172a'
-const MUTED = '#64748b'
-const BORDER = '#e2e8f0'
+const INK = doc.ink
+const MUTED = doc.muted
+const BORDER = doc.border
 
 const styles = StyleSheet.create({
     page: {
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
     table: { marginBottom: 24 },
     tHead: {
         flexDirection: 'row',
-        backgroundColor: '#f8fafc',
+        backgroundColor: doc.panel,
         paddingVertical: 8,
         paddingHorizontal: 8,
     },
@@ -130,7 +131,7 @@ const styles = StyleSheet.create({
     payment: {
         marginTop: 20,
         padding: 12,
-        backgroundColor: '#f8fafc',
+        backgroundColor: doc.panel,
         borderRadius: 4,
     },
     disclaimer: {

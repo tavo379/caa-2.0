@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { createClient } from '@/lib/supabase/server'
+import { document as doc, fontStack } from '@repo/ui/tokens'
 
 const escapeHtml = (value: unknown) =>
   String(value ?? '')
@@ -68,40 +69,40 @@ export async function POST(request: NextRequest) {
         <head>
           <meta charset="UTF-8">
         </head>
-        <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <body style="font-family: ${fontStack.system}; color: ${doc.ink}; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #0f172a; margin: 0;">Cacao & Avocado</h1>
+            <h1 style="color: ${doc.ink}; margin: 0;">Cacao & Avocado</h1>
           </div>
           
           <p>Hola ${escapeHtml(invoice.client.name)},</p>
           
           <p>Te enviamos la factura <strong>${escapeHtml(invoice.invoice_number)}</strong> por un total de <strong>${formatCurrency(invoice.total)}</strong>.</p>
           
-          <div style="background: #f8fafc; border-radius: 8px; padding: 20px; margin: 30px 0;">
+          <div style="background: ${doc.panel}; border-radius: 8px; padding: 20px; margin: 30px 0;">
             <table style="width: 100%;">
               <tr>
-                <td style="color: #64748b;">Número de factura:</td>
+                <td style="color: ${doc.muted};">Número de factura:</td>
                 <td style="text-align: right; font-weight: 600;">${escapeHtml(invoice.invoice_number)}</td>
               </tr>
               <tr>
-                <td style="color: #64748b;">Fecha de emisión:</td>
+                <td style="color: ${doc.muted};">Fecha de emisión:</td>
                 <td style="text-align: right;">${new Date(invoice.issue_date).toLocaleDateString('es-CO')}</td>
               </tr>
               ${invoice.due_date ? `
               <tr>
-                <td style="color: #64748b;">Fecha de vencimiento:</td>
+                <td style="color: ${doc.muted};">Fecha de vencimiento:</td>
                 <td style="text-align: right;">${new Date(invoice.due_date).toLocaleDateString('es-CO')}</td>
               </tr>
               ` : ''}
               <tr>
-                <td style="color: #64748b; padding-top: 10px; border-top: 1px solid #e2e8f0;">Total a pagar:</td>
-                <td style="text-align: right; font-weight: bold; font-size: 18px; padding-top: 10px; border-top: 1px solid #e2e8f0;">${formatCurrency(invoice.total)}</td>
+                <td style="color: ${doc.muted}; padding-top: 10px; border-top: 1px solid ${doc.border};">Total a pagar:</td>
+                <td style="text-align: right; font-weight: bold; font-size: 18px; padding-top: 10px; border-top: 1px solid ${doc.border};">${formatCurrency(invoice.total)}</td>
               </tr>
             </table>
           </div>
           
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${escapeHtml(publicUrl)}" style="display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+            <a href="${escapeHtml(publicUrl)}" style="display: inline-block; background: ${doc.accent}; color: ${doc.onAccent}; padding: 12px 24px; border-radius: 9999px; text-decoration: none; font-weight: 600;">
               Ver Factura Completa
             </a>
           </div>
@@ -114,7 +115,7 @@ export async function POST(request: NextRequest) {
             Cacao & Avocado
           </p>
           
-          <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px; text-align: center;">
+          <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid ${doc.border}; color: ${doc.muted}; font-size: 12px; text-align: center;">
             <p>Cacao & Avocado • gustavo.ramirez@cacaoandavocado.co</p>
           </div>
         </body>

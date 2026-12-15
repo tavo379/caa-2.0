@@ -5,6 +5,10 @@
   "type": "module",
   "description": "Cacao & Avocado design system: tokens, fonts, base styles and brand assets shared by every app.",
   "exports": {
+    "./tokens": {
+      "types": "./tokens.d.ts",
+      "default": "./tokens.js"
+    },
     "./styles/*": "./styles/*",
     "./fonts/*": "./fonts/*",
     "./brand/*": "./brand/*"

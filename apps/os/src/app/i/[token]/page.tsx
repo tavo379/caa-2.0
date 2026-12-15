@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { fetchPublicInvoice } from '@/lib/supabase/public-invoice'
 import { es } from '@/i18n/es'
+import { document as doc, fontStack } from '@repo/ui/tokens'
 
 export const dynamic = 'force-dynamic'
 
@@ -39,9 +40,9 @@ export default async function PublicInvoicePage({ params }: PublicInvoicePagePro
           * { box-sizing: border-box; }
           html, body { height: 100%; margin: 0; }
           body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #0f172a;
-            background: #f8fafc;
+            font-family: ${fontStack.system};
+            color: ${doc.ink};
+            background: ${doc.panel};
             display: flex;
             flex-direction: column;
           }
@@ -51,12 +52,12 @@ export default async function PublicInvoicePage({ params }: PublicInvoicePagePro
             justify-content: space-between;
             gap: 16px;
             padding: 12px 20px;
-            background: white;
-            border-bottom: 1px solid #e2e8f0;
+            background: ${doc.paper};
+            border-bottom: 1px solid ${doc.border};
             flex-shrink: 0;
           }
           .title { font-size: 14px; font-weight: 600; }
-          .title span { color: #64748b; font-weight: 400; }
+          .title span { color: ${doc.muted}; font-weight: 400; }
           .btn {
             display: inline-flex;
             align-items: center;
@@ -64,14 +65,14 @@ export default async function PublicInvoicePage({ params }: PublicInvoicePagePro
             padding: 8px 16px;
             font-size: 14px;
             font-weight: 500;
-            border-radius: 6px;
+            border-radius: 9999px;
             border: none;
             cursor: pointer;
             text-decoration: none;
-            background: #3b82f6;
-            color: white;
+            background: ${doc.accent};
+            color: ${doc.onAccent};
           }
-          .btn:hover { background: #2563eb; }
+          .btn:hover { filter: brightness(1.08); }
           .viewer { flex: 1; border: none; width: 100%; background: #525659; }
         `}} />
             </head>
