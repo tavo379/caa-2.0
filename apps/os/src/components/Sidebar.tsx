@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import logo from '@repo/ui/brand/caa-logo.svg'
 import { es } from '@/i18n/es'
 import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator } from 'lucide-react'
 
@@ -25,21 +26,9 @@ export function Sidebar({ userEmail }: SidebarProps) {
     return (
         <aside className="sidebar">
             <div className="sidebar-header">
-                <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-                    <div style={{
-                        width: '32px',
-                        height: '32px',
-                        background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-                        borderRadius: '8px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'white',
-                        fontWeight: 'bold'
-                    }}>C</div>
-                    <span style={{ fontWeight: 700, color: 'var(--color-primary)', fontSize: 'var(--text-lg)', letterSpacing: '-0.02em' }}>
-                        {es.app.name}
-                    </span>
+                <Link href="/" className="sidebar-brand" aria-label={es.app.name}>
+                    <img src={logo.src} alt="Cacao & Avocado" />
+                    <span>OS</span>
                 </Link>
             </div>
 

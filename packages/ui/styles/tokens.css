@@ -27,6 +27,12 @@
   --accent-2:       #8DB57A;
   --accent-2-muted: rgba(141, 181, 122, 0.14);
 
+  /* Status. Danger is a cool red on purpose: it must not read as the terracotta accent. */
+  --success: var(--accent-2);
+  --warning: #E2B94B;
+  --danger:  #E5484D;
+  --info:    #7FA8D9;
+
   /* ===== TYPOGRAPHY ===== */
   --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body:    'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
