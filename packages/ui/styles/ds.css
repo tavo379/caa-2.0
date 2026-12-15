@@ -153,12 +153,12 @@
 .ds-btn--primary {
   background-color: transparent;
   color: var(--fg);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: color-mix(in srgb, var(--fg-strong) 22%, transparent);
 }
 
 .ds-btn--primary:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.55);
+  background-color: color-mix(in srgb, var(--fg-strong) 6%, transparent);
+  border-color: color-mix(in srgb, var(--fg-strong) 55%, transparent);
   color: var(--fg);
 }
 
@@ -166,26 +166,26 @@
 .ds-btn--outline {
   background-color: transparent;
   color: var(--fg);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: color-mix(in srgb, var(--fg-strong) 22%, transparent);
 }
 
 .ds-btn--outline:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.55);
+  background-color: color-mix(in srgb, var(--fg-strong) 6%, transparent);
+  border-color: color-mix(in srgb, var(--fg-strong) 55%, transparent);
   color: var(--fg);
 }
 
 /* Accent: filled orange */
 .ds-btn--accent {
   background-color: var(--accent);
-  color: #fff;
+  color: var(--fg-strong);
   border-color: var(--accent);
 }
 
 .ds-btn--accent:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: #fff;
+  color: var(--fg-strong);
 }
 
 /* Cuando hay dot: reducir padding derecho para que el dot quede pegado al borde */
@@ -198,7 +198,7 @@
   width: 1.6rem;
   height: 1.6rem;
   border-radius: var(--radius-full);
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: color-mix(in srgb, var(--fg-strong) 92%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -214,21 +214,21 @@
 /* Primary/Outline hover: dot va a blanco puro, flecha oscura — siempre visible */
 .ds-btn--primary:hover .ds-btn__dot,
 .ds-btn--outline:hover .ds-btn__dot {
-  background-color: #fff;
+  background-color: var(--fg-strong);
 }
 
 /* Accent en reposo: dot semi-transparente blanco, flecha blanca */
 .ds-btn--accent .ds-btn__dot {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: color-mix(in srgb, var(--fg-strong) 25%, transparent);
 }
 
 .ds-btn--accent .ds-btn__dot svg {
-  stroke: #fff;
+  stroke: var(--fg-strong);
 }
 
 /* Accent en hover: dot ligeramente más opaco — flecha blanca sigue visible */
 .ds-btn--accent:hover .ds-btn__dot {
-  background-color: rgba(255, 255, 255, 0.38);
+  background-color: color-mix(in srgb, var(--fg-strong) 38%, transparent);
 }
 
 /* Ghost: sin fondo, sin borde, hover sutil */
@@ -355,7 +355,7 @@
 .ds-service-row:hover .ds-service-row__icon {
   border-color: var(--accent);
   background-color: var(--accent);
-  color: #fff;
+  color: var(--fg-strong);
 }
 
 /* =============================================================================
@@ -506,7 +506,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   letter-spacing: 0.05em;
@@ -596,7 +596,7 @@
 .ds-step__number {
   display: inline-block;
   background-color: var(--accent);
-  color: #fff;
+  color: var(--fg-strong);
   font-family: var(--font-display);
   font-weight: var(--font-bold);
   font-size: var(--text-xs);

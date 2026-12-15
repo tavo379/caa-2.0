@@ -6,7 +6,7 @@ import {
     type Lang,
 } from "../lib/i18n/paths";
 import AsciiField from "./AsciiField.astro";
-import logoRaw from "../../public/caa-logo.svg?raw";
+import logoRaw from "@repo/ui/brand/caa-logo.svg?raw";
 
 const { lang = "es" } = Astro.props as { lang?: Lang };
 const currentLang: Lang = lang;
@@ -133,14 +133,14 @@ const logoSvg = logoRaw
         background-color: var(--bg);
         border-bottom: 1px solid transparent;
         transition:
-            transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 380ms var(--ease-out-expo),
             background-color 240ms ease-out,
             border-color 240ms ease-out;
     }
 
     /* Scrolled: translucent glass over content, with a hairline. */
     .site-header[data-scrolled="true"] {
-        background-color: rgba(17, 17, 17, 0.78);
+        background-color: color-mix(in srgb, var(--bg) 78%, transparent);
         backdrop-filter: blur(14px) saturate(1.2);
         -webkit-backdrop-filter: blur(14px) saturate(1.2);
         border-bottom-color: var(--border);
@@ -222,7 +222,7 @@ const logoSvg = logoRaw
         opacity: 0;
         transition:
             opacity 160ms ease-out,
-            transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+            transform 220ms var(--ease-out-expo);
     }
 
     .header-nav a::before {
@@ -281,7 +281,7 @@ const logoSvg = logoRaw
     }
 
     .clock-tz {
-        color: var(--fg-faint);
+        color: var(--fg-muted);
     }
 
     .clock-dot {
@@ -289,14 +289,14 @@ const logoSvg = logoRaw
         height: 6px;
         border-radius: 50%;
         background-color: var(--accent-2);
-        box-shadow: 0 0 0 0 rgba(141, 181, 122, 0.5);
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 50%, transparent);
         animation: pulse 2.4s ease-out infinite;
     }
 
     @keyframes pulse {
-        0% { box-shadow: 0 0 0 0 rgba(141, 181, 122, 0.45); }
-        70% { box-shadow: 0 0 0 6px rgba(141, 181, 122, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(141, 181, 122, 0); }
+        0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 45%, transparent); }
+        70% { box-shadow: 0 0 0 6px transparent; }
+        100% { box-shadow: 0 0 0 0 transparent; }
     }
 
     .lang-toggle {
@@ -359,7 +359,7 @@ const logoSvg = logoRaw
         right: 9px;
         height: 1.5px;
         background-color: var(--fg);
-        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 280ms var(--ease-out-expo);
     }
 
     .mobile-toggle span:first-child { transform: translateY(-4px); }
@@ -399,7 +399,7 @@ const logoSvg = logoRaw
     .mobile-menu__cta {
         opacity: 0;
         transform: translateY(14px);
-        animation: menu-in 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: menu-in 520ms var(--ease-out-expo) forwards;
         animation-delay: calc(80ms + var(--i) * 55ms);
     }
 

@@ -36,8 +36,9 @@ export interface PublicInvoice {
     } | null
 }
 
-// El público no lee tablas: RLS solo deja pasar al dueño. La única puerta es la
-// función get_public_invoice (migración 009), que devuelve la factura del token.
+// The public never reads tables: RLS only lets the owner through. The single
+// entry point is get_public_invoice (migration 009), which returns the invoice
+// matching the token.
 export async function fetchPublicInvoice(token: string): Promise<PublicInvoice | null> {
     if (!/^[a-f0-9]{32,}$/i.test(token)) return null
 

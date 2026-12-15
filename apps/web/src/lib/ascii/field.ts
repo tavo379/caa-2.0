@@ -10,6 +10,8 @@
  * The loop stops when the field is offscreen or the tab is hidden.
  */
 
+import { MONO } from "./font";
+
 export type Anchor = "top-right" | "bottom-left" | "left" | "right" | "bottom" | "center";
 
 export interface LayerSpec {
@@ -45,7 +47,6 @@ export interface FieldOptions {
   pointerTarget?: HTMLElement | null;
 }
 
-const MONO = 'ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace';
 // Light -> dense. The dense end leans on "$" and "@": commerce in the foliage.
 const RAMP = ".,:;+*#%$@";
 const SCRAMBLE = "$@#%&*+=<>{}[]/\\|01;:";

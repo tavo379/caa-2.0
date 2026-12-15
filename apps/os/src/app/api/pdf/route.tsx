@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: 'Invoice not found' }, { status: 404 })
         }
 
-        // Los ítems ya vienen ordenados por sort_order desde get_public_invoice.
+        // Items already come sorted by sort_order from get_public_invoice.
         const invoice = { ...data.invoice, client: data.client }
 
         const buffer = await renderToBuffer(
@@ -43,6 +43,6 @@ export async function GET(request: NextRequest) {
         })
     } catch (error: any) {
         console.error('PDF generation error:', error)
-        return NextResponse.json({ error: 'No se pudo generar el PDF' }, { status: 500 })
+        return NextResponse.json({ error: 'Could not generate the PDF' }, { status: 500 })
     }
 }

@@ -1,0 +1,7 @@
+/* Cacao & Avocado design system: everything, in cascade order.
+   Apps that only need the variables can import tokens.css + fonts.css. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './transitions.css';
+@import './ds.css';
