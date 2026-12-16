@@ -4,10 +4,9 @@ import { ArrowRight } from "lucide-astro";
 import CTABlock from "../../../components/CTABlock.astro";
 
 const lang = "en";
-const title =
-    "E-commerce Engineering | Headless Shopify, Checkout Optimization & Mobile Apps | Cacao & Avocado";
+const title = "Shopify store development | Cacao & Avocado";
 const description =
-    "Headless Shopify development, checkout extensibility migrations, React Native mobile apps, and CRO. E-commerce engineering for high-growth DTC brands. 85+ Lighthouse scores, 40% checkout improvements.";
+    "Shopify store development for growing brands: new stores, custom themes, checkout work, headless storefronts, and speed and conversion improvements. Fixed-price proposal after the first call.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
@@ -15,24 +14,22 @@ const description =
         <!-- Hero -->
         <section class="ds-page-hero">
             <div class="ds-container">
-                <h1 class="ds-h1">E-commerce Engineering That Scales Revenue</h1>
+                <h1 class="ds-h1">Shopify store development for growing brands</h1>
                 <p class="ds-body-lg">
-                    We build and optimize high-performance Shopify Plus
-                    infrastructure for brands doing $1M+ monthly. From headless
-                    migrations to checkout extensibility and React Native mobile
-                    apps, we combine commerce expertise with senior-level
-                    engineering.
+                    We build and improve Shopify stores that load fast, that
+                    your team can manage on its own, and that measure sales
+                    correctly.
                 </p>
-                <p class="ds-body metrics-line">
-                    50+ stores optimized · $150M+ GMV managed · 85+ avg Lighthouse score
+                <p class="ds-body hero-note">
+                    Every project gets a fixed-price proposal after the first call.
                 </p>
                 <div class="ds-btn-group">
                     <a href={`/${lang}/contact`} class="ds-btn ds-btn--primary">
-                        Schedule Technical Consultation
+                        Tell us about your project
                         <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                     </a>
                     <a href={`/${lang}/projects`} class="ds-btn ds-btn--outline">
-                        View Case Studies
+                        See projects
                         <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                     </a>
                 </div>
@@ -42,45 +39,148 @@ const description =
         <!-- Services Overview -->
         <section class="ds-section ds-section--subtle ds-section--border-b">
             <div class="ds-container">
-                <span class="ds-label">What We Build</span>
+                <span class="ds-label">What we build</span>
                 <h2 class="ds-h2 section-title">
-                    Four core e-commerce engineering services. Choose one, or combine them for a complete commerce transformation.
+                    Four ways to work on your Shopify store. You can start with one or combine them, and you always talk directly to the person writing the code.
                 </h2>
             </div>
         </section>
 
-        <!-- Service 1: Headless -->
+        <!-- Service 1: New stores and themes -->
         <section class="ds-section ds-section--border-b">
             <div class="ds-container service-block">
-                <h3 class="ds-h3 service-title">Headless Shopify Architecture</h3>
+                <h3 class="ds-h3 service-title">New stores and custom themes</h3>
                 <div class="service-body">
                     <div class="service-subsection">
-                        <p class="subsection-label">What it is</p>
+                        <p class="subsection-label">The goal</p>
                         <p class="ds-body">
-                            Custom storefronts built with Hydrogen, Remix, or
-                            Next.js, powered by Shopify's Storefront API.
-                            Complete design freedom, sub-2-second load times,
-                            and enterprise-grade performance. We handle the full
-                            migration: data, SEO preservation, checkout
-                            integration, and analytics setup.
+                            Open your store, or refresh the one you have, with
+                            a design that looks like your brand and that your
+                            team can update without asking for help every time
+                            a product or a campaign changes.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">What we build</p>
+                        <p class="ds-body">
+                            We set up the store and develop the theme: we adapt
+                            an existing one or code your own, with sections and
+                            blocks you edit from the Shopify admin. We leave
+                            the catalog, collections, navigation and sales
+                            tracking ready.
                         </p>
                     </div>
                     <div class="service-subsection">
                         <p class="subsection-label">Ideal for</p>
                         <ul class="ds-check-list">
-                            <li>Brands outgrowing Shopify themes ($500K+ monthly revenue)</li>
-                            <li>Companies needing custom UX (subscriptions, B2B, complex catalogs)</li>
-                            <li>Teams wanting to own their front-end without Shopify's Liquid limitations</li>
-                            <li>International brands requiring multi-language, multi-currency storefronts</li>
+                            <li>Brands selling online for the first time</li>
+                            <li>Stores moving to Shopify from another platform</li>
+                            <li>Stores whose current theme no longer reflects the brand or is hard to edit</li>
+                            <li>Teams that want to publish pages and campaigns on their own</li>
+                        </ul>
+                    </div>
+                    <div class="ds-pill-group">
+                        <span class="ds-pill">Shopify</span>
+                        <span class="ds-pill">Liquid</span>
+                        <span class="ds-pill">Online Store 2.0</span>
+                        <span class="ds-pill">JavaScript</span>
+                        <span class="ds-pill">Google Analytics 4</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 2: Checkout -->
+        <section class="ds-section ds-section--subtle ds-section--border-b">
+            <div class="ds-container service-block">
+                <h3 class="ds-h3 service-title">Checkout with Checkout Extensibility</h3>
+                <div class="service-body">
+                    <div class="service-subsection">
+                        <p class="subsection-label">The goal</p>
+                        <p class="ds-body">
+                            Make paying simple for your customers, with a
+                            checkout that asks for, shows and charges exactly
+                            what your business needs.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">What we build</p>
+                        <p class="ds-body">
+                            We review your current checkout and adjust it with
+                            Checkout Extensibility: extra fields, suggested
+                            products, trust messages, and shipping, discount or
+                            payment rules. We also migrate older
+                            customizations made in checkout.liquid. What can be
+                            customized depends on your Shopify plan, and we
+                            clarify that on the first call.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">Ideal for</p>
+                        <ul class="ds-check-list">
+                            <li>Stores where many customers abandon the purchase at checkout</li>
+                            <li>Brands that need their own rules: gift options, company details or subscriptions</li>
+                            <li>Stores with checkout.liquid customizations that have to be migrated</li>
+                            <li>Teams that want to replace third-party scripts with native extensions</li>
+                        </ul>
+                    </div>
+                    <div class="ds-pill-group">
+                        <span class="ds-pill">Checkout UI Extensions</span>
+                        <span class="ds-pill">Shopify Functions</span>
+                        <span class="ds-pill">React</span>
+                        <span class="ds-pill">TypeScript</span>
+                        <span class="ds-pill">GraphQL</span>
+                    </div>
+                    <div class="pricing-box">
+                        <div class="pricing-item">
+                            <span class="pricing-label">Typical timeline</span>
+                            <span class="pricing-value">Typically 4–6 weeks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 3: Headless -->
+        <section class="ds-section ds-section--border-b">
+            <div class="ds-container service-block">
+                <h3 class="ds-h3 service-title">Headless storefronts, when the project needs one</h3>
+                <div class="service-body">
+                    <div class="service-subsection">
+                        <p class="subsection-label">The goal</p>
+                        <p class="ds-body">
+                            Offer a shopping experience that a Shopify theme
+                            cannot deliver, while still using Shopify for the
+                            catalog, orders and payment.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">What we build</p>
+                        <p class="ds-body">
+                            A custom frontend with Hydrogen, Remix or Next.js,
+                            connected to Shopify's Storefront API. We handle
+                            the full migration: content, redirects and SEO,
+                            the checkout connection and tracking. Most stores
+                            work well with a good theme, so if headless is not
+                            right for you, we tell you before starting.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">Ideal for</p>
+                        <ul class="ds-check-list">
+                            <li>Brands whose design or catalog no longer fits in a theme</li>
+                            <li>Businesses with their own buying flows: subscriptions, selling to companies or complex catalogs</li>
+                            <li>Teams with developers who want to maintain their own frontend</li>
+                            <li>Brands selling in several languages and currencies</li>
                         </ul>
                     </div>
                     <div class="service-subsection">
                         <p class="subsection-label">Process</p>
                         <ul class="ds-check-list">
-                            <li><strong>Phase 1:</strong> Architecture design and API setup (1–2 weeks)</li>
-                            <li><strong>Phase 2:</strong> Component library and core pages (3–4 weeks)</li>
-                            <li><strong>Phase 3:</strong> Product catalog, cart, checkout integration (2–3 weeks)</li>
-                            <li><strong>Phase 4:</strong> Testing, SEO migration, launch (1–2 weeks)</li>
+                            <li><strong>Phase 1:</strong> Architecture and API connection</li>
+                            <li><strong>Phase 2:</strong> Component library and main pages</li>
+                            <li><strong>Phase 3:</strong> Catalog, cart and checkout integration</li>
+                            <li><strong>Phase 4:</strong> Testing, SEO migration and launch</li>
                         </ul>
                     </div>
                     <div class="ds-pill-group">
@@ -94,173 +194,90 @@ const description =
                     </div>
                     <div class="pricing-box">
                         <div class="pricing-item">
-                            <span class="pricing-label">Timeline</span>
-                            <span class="pricing-value">8–12 weeks</span>
-                        </div>
-                        <div class="pricing-item">
-                            <span class="pricing-label">Investment</span>
-                            <span class="pricing-value">$30,000 – $60,000</span>
+                            <span class="pricing-label">Typical timeline</span>
+                            <span class="pricing-value">Typically 8–12 weeks</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Service 2: Checkout -->
+        <!-- Service 4: Speed and conversion -->
         <section class="ds-section ds-section--subtle ds-section--border-b">
             <div class="ds-container service-block">
-                <h3 class="ds-h3 service-title">Checkout Extensibility & Optimization</h3>
+                <h3 class="ds-h3 service-title">Speed and conversion</h3>
                 <div class="service-body">
                     <div class="service-subsection">
-                        <p class="subsection-label">What it is</p>
+                        <p class="subsection-label">The goal</p>
                         <p class="ds-body">
-                            Migration from checkout.liquid to Shopify's new
-                            Checkout Extensibility framework. Add custom fields,
-                            upsells, trust badges, and shipping logic directly
-                            in checkout — without compromising performance. We
-                            audit your current checkout, identify conversion
-                            leaks, and rebuild using native extensions and
-                            Functions API.
+                            A store that loads fast, especially on phones, and
+                            more visits that end in a purchase.
+                        </p>
+                    </div>
+                    <div class="service-subsection">
+                        <p class="subsection-label">What we build</p>
+                        <p class="ds-body">
+                            We measure the store, find what slows it down (slow
+                            scripts, resources that block loading, heavy
+                            images) and fix it in the theme. We also review the
+                            buying journey and the tracking, so sales and
+                            campaign data are reliable and decisions are made
+                            with them.
                         </p>
                     </div>
                     <div class="service-subsection">
                         <p class="subsection-label">Ideal for</p>
                         <ul class="ds-check-list">
-                            <li>Stores losing sales to slow or cluttered checkouts</li>
-                            <li>Brands needing custom checkout logic (gift options, B2B fields, subscriptions)</li>
-                            <li>Companies with checkout.liquid customizations that need modernization</li>
-                            <li>Teams wanting faster checkouts without third-party scripts</li>
-                        </ul>
-                    </div>
-                    <div class="ds-pill-group">
-                        <span class="ds-pill">Checkout UI Extensions</span>
-                        <span class="ds-pill">Shopify Functions</span>
-                        <span class="ds-pill">React</span>
-                        <span class="ds-pill">TypeScript</span>
-                        <span class="ds-pill">GraphQL</span>
-                    </div>
-                    <div class="pricing-box">
-                        <div class="pricing-item">
-                            <span class="pricing-label">Timeline</span>
-                            <span class="pricing-value">4–6 weeks</span>
-                        </div>
-                        <div class="pricing-item">
-                            <span class="pricing-label">Investment</span>
-                            <span class="pricing-value">$12,000 – $25,000</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Service 3: React Native -->
-        <section class="ds-section ds-section--border-b">
-            <div class="ds-container service-block">
-                <h3 class="ds-h3 service-title">React Native Mobile Commerce Apps</h3>
-                <div class="service-body">
-                    <div class="service-subsection">
-                        <p class="subsection-label">What it is</p>
-                        <p class="ds-body">
-                            Native iOS and Android apps with full Shopify
-                            integration: product browsing, cart, checkout
-                            (Shopify native or custom), order tracking, and push
-                            notifications. Built with React Native for code
-                            sharing and faster development. Perfect for brands
-                            wanting app-exclusive products, loyalty programs, or
-                            superior mobile UX.
-                        </p>
-                    </div>
-                    <div class="service-subsection">
-                        <p class="subsection-label">Ideal for</p>
-                        <ul class="ds-check-list">
-                            <li>DTC brands with high mobile traffic (60%+ of sales)</li>
-                            <li>Companies launching loyalty or subscription programs</li>
-                            <li>Brands wanting app-exclusive launches or early access</li>
-                            <li>Teams needing offline browsing or AR/VR product views</li>
-                        </ul>
-                    </div>
-                    <div class="ds-pill-group">
-                        <span class="ds-pill">React Native</span>
-                        <span class="ds-pill">Shopify Mobile Buy SDK</span>
-                        <span class="ds-pill">Storefront API</span>
-                        <span class="ds-pill">Firebase</span>
-                        <span class="ds-pill">Push Notifications</span>
-                    </div>
-                    <div class="pricing-box">
-                        <div class="pricing-item">
-                            <span class="pricing-label">Timeline</span>
-                            <span class="pricing-value">10–14 weeks</span>
-                        </div>
-                        <div class="pricing-item">
-                            <span class="pricing-label">Investment</span>
-                            <span class="pricing-value">$40,000 – $75,000</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Service 4: CRO -->
-        <section class="ds-section ds-section--subtle ds-section--border-b">
-            <div class="ds-container service-block">
-                <h3 class="ds-h3 service-title">Performance & Conversion Rate Optimization</h3>
-                <div class="service-body">
-                    <div class="service-subsection">
-                        <p class="subsection-label">What it is</p>
-                        <p class="ds-body">
-                            Technical CRO focused on speed, Core Web Vitals, and
-                            conversion funnel optimization. We audit your
-                            store's performance, identify bottlenecks (slow
-                            scripts, render-blocking resources, heavy images),
-                            and implement fixes. Combined with conversion
-                            analysis: heatmaps, session recordings, and A/B
-                            testing.
-                        </p>
-                    </div>
-                    <div class="service-subsection">
-                        <p class="subsection-label">Ideal for</p>
-                        <ul class="ds-check-list">
-                            <li>Stores with Lighthouse scores below 70</li>
-                            <li>High-traffic sites with slow load times (3+ seconds)</li>
-                            <li>Brands with high bounce rates on mobile</li>
-                            <li>Teams launching paid ads and needing better landing page performance</li>
+                            <li>Stores that load slowly or have poor Core Web Vitals results</li>
+                            <li>Brands with many phone visitors who leave without buying</li>
+                            <li>Teams that spend on ads and need faster landing pages</li>
+                            <li>Stores whose sales data does not match between Shopify and their analytics tools</li>
                         </ul>
                     </div>
                     <div class="ds-pill-group">
                         <span class="ds-pill">Lighthouse</span>
                         <span class="ds-pill">WebPageTest</span>
+                        <span class="ds-pill">Core Web Vitals</span>
                         <span class="ds-pill">Google Analytics 4</span>
-                        <span class="ds-pill">Hotjar</span>
-                        <span class="ds-pill">Optimizely</span>
-                        <span class="ds-pill">Cloudflare</span>
                     </div>
                     <div class="pricing-box">
                         <div class="pricing-item">
-                            <span class="pricing-label">Timeline</span>
-                            <span class="pricing-value">4–6 weeks</span>
-                        </div>
-                        <div class="pricing-item">
-                            <span class="pricing-label">Investment</span>
-                            <span class="pricing-value">$8,000 – $18,000</span>
+                            <span class="pricing-label">Typical timeline</span>
+                            <span class="pricing-value">Typically 4–6 weeks</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Mobile apps: short mention only, not a headline service -->
+        <section class="ds-section ds-section--border-b">
+            <div class="ds-container service-block">
+                <div class="service-subsection">
+                    <p class="subsection-label">Mobile apps</p>
+                    <p class="ds-body">
+                        If your Shopify store needs an app for iOS and
+                        Android, we can also build it with React Native. Tell
+                        us about the case and we will say whether it makes
+                        sense for your project.
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <CTABlock
-            title="Ready to Scale Your Store's Infrastructure?"
-            subtitle="Let's start with a free technical audit. We'll analyze your current setup, identify optimization opportunities, and provide a roadmap with estimated ROI."
-            primaryButtonText="Schedule Free Audit"
+            title="Shall we talk about your store?"
+            subtitle="Tell us what you sell and what you want to improve. We reply within 24 hours and, after a 30-minute first call, you get a proposal with fixed scope and a fixed price."
+            primaryButtonText="Tell us about your project"
             primaryButtonLink={`/${lang}/contact`}
-            secondaryButtonText="View Case Studies"
+            secondaryButtonText="See projects"
             secondaryButtonLink={`/${lang}/projects`}
         />
     </main>
 </Layout>
 
 <style>
-    .metrics-line {
+    .hero-note {
         color: var(--fg-muted);
         margin-bottom: var(--space-8);
     }

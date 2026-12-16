@@ -3,10 +3,9 @@ import Layout from "../../layouts/Layout.astro";
 import { ArrowRight } from "lucide-astro";
 
 const lang = "en";
-const title =
-    "Contact | Schedule a Call or Send Project Details | Cacao & Avocado";
+const title = "Contact: tell us about your project | Cacao & Avocado";
 const description =
-    "Get in touch for e-commerce engineering, web development, or HubSpot automation. 24-hour response time. Based in Medellín, EST/CST compatible. English & Spanish.";
+    "Tell us about your Shopify store or website project. We reply within 24 hours and you talk to the person who will build it. Studio in Medellín, in Spanish and English.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
@@ -14,12 +13,11 @@ const description =
         <!-- Hero -->
         <section class="ds-page-hero">
             <div class="ds-container">
-                <h1 class="ds-h1">Let's Talk About Your Project</h1>
+                <h1 class="ds-h1">Tell us about your project</h1>
                 <p class="ds-body-lg">
-                    Schedule a quick call or send us your project details. We
-                    typically respond within 24 hours with a technical approach
-                    and ballpark estimate — no sales pitch, just engineering
-                    perspective.
+                    Write to us or schedule a call. We reply within 24 hours
+                    and you talk directly to the person who will build your
+                    project.
                 </p>
             </div>
         </section>
@@ -27,20 +25,19 @@ const description =
         <!-- Contact Options -->
         <section class="ds-section ds-section--subtle ds-section--border-b">
             <div class="ds-container">
-                <p class="ds-body options-lead">Choose how you'd like to connect:</p>
+                <p class="ds-body options-lead">Choose how you prefer to start:</p>
 
                 <div class="contact-grid">
                     <div class="contact-option">
-                        <p class="ds-h3">Schedule a Discovery Call</p>
+                        <p class="ds-h3">Schedule a first call</p>
                         <p class="ds-body">
-                            30-minute video call to discuss your project, answer
-                            technical questions, and explore if we're a good
-                            fit. No commitment required.
+                            A free 30-minute video call to learn about your
+                            project and answer your technical questions.
                         </p>
                         <ul class="ds-check-list">
-                            <li>Technical discussion (not a sales pitch)</li>
-                            <li>Ballpark timeline and cost estimate</li>
-                            <li>Next steps if we move forward</li>
+                            <li>You talk to the person who will build your project</li>
+                            <li>A first idea of scope and timeline</li>
+                            <li>The next steps, if you decide to continue</li>
                         </ul>
                         <a
                             href="https://calendly.com/cacaoandavocado"
@@ -48,16 +45,16 @@ const description =
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Schedule on Calendly
+                            Schedule a call
                             <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                         </a>
                     </div>
 
                     <div class="contact-option">
-                        <p class="ds-h3">Send Project Details</p>
+                        <p class="ds-h3">Send your project details</p>
                         <p class="ds-body">
-                            Prefer to write it out? Tell us about your project
-                            and we'll respond within 24 hours.
+                            If you prefer to write, tell us what you need and
+                            we reply within 24 hours.
                         </p>
                         <form class="contact-form" name="contact" netlify>
                             <input
@@ -78,21 +75,20 @@ const description =
                                 placeholder="Company name (optional)"
                             />
                             <select name="service" required>
-                                <option value="">Service needed*</option>
-                                <option>E-commerce Engineering</option>
-                                <option>Web Development & CMS</option>
-                                <option>HubSpot CRM & Automation</option>
-                                <option>Multiple Services</option>
+                                <option value="">What do you need?*</option>
+                                <option>Shopify store</option>
+                                <option>Website</option>
+                                <option>HubSpot and automation</option>
+                                <option>Checkout and tracking audit</option>
                                 <option>Not sure yet</option>
                             </select>
                             <select name="budget" required>
-                                <option value="">Budget range*</option>
-                                <option>Under $10k</option>
-                                <option>$10k - $25k</option>
-                                <option>$25k - $50k</option>
-                                <option>$50k - $100k</option>
-                                <option>$100k+</option>
-                                <option>Need help estimating</option>
+                                <option value="">Approximate budget*</option>
+                                <option value="under-2000">Under USD 2,000</option>
+                                <option value="2000-5000">USD 2,000 – 5,000</option>
+                                <option value="5000-15000">USD 5,000 – 15,000</option>
+                                <option value="over-15000">Over USD 15,000</option>
+                                <option value="not-sure">Not sure yet</option>
                             </select>
                             <textarea
                                 name="description"
@@ -101,13 +97,13 @@ const description =
                                 required></textarea>
                             <select name="timeline">
                                 <option value="">Timeline (optional)</option>
-                                <option>ASAP (1-2 weeks)</option>
+                                <option>As soon as possible</option>
                                 <option>1-2 months</option>
                                 <option>2-3 months</option>
-                                <option>Flexible / Just exploring</option>
+                                <option>Flexible, just exploring</option>
                             </select>
                             <button type="submit" class="ds-btn ds-btn--primary">
-                                Send Project Brief
+                                Send message
                                 <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                             </button>
                         </form>
@@ -119,24 +115,24 @@ const description =
         <!-- Direct Contact -->
         <section class="ds-section ds-section--border-b">
             <div class="ds-container">
-                <span class="ds-label">Direct Contact</span>
-                <h2 class="ds-h2 info-title">Or Reach Us Directly</h2>
+                <span class="ds-label">Direct contact</span>
+                <h2 class="ds-h2 info-title">Or write to us directly</h2>
                 <div class="info-grid">
                     <div class="info-item">
                         <p class="info-key">Email</p>
                         <p class="ds-body">hello@cacaoandavocado.co</p>
                     </div>
                     <div class="info-item">
-                        <p class="info-key">Based in</p>
+                        <p class="info-key">Location</p>
                         <p class="ds-body">Medellín, Colombia</p>
                     </div>
                     <div class="info-item">
-                        <p class="info-key">Timezone</p>
-                        <p class="ds-body">GMT-5 (EST/CST compatible)</p>
+                        <p class="info-key">Time zone</p>
+                        <p class="ds-body">Colombia time (GMT-5)</p>
                     </div>
                     <div class="info-item">
                         <p class="info-key">Languages</p>
-                        <p class="ds-body">English & Spanish</p>
+                        <p class="ds-body">Spanish and English</p>
                     </div>
                 </div>
             </div>
@@ -145,44 +141,43 @@ const description =
         <!-- FAQ -->
         <section class="ds-section ds-section--subtle">
             <div class="ds-container">
-                <span class="ds-label">FAQ</span>
-                <h2 class="ds-h2 info-title">Common Questions</h2>
+                <span class="ds-label">Questions</span>
+                <h2 class="ds-h2 info-title">Common questions</h2>
                 <div class="faq-list">
                     <details class="faq-item">
-                        <summary>How long does a typical project take?</summary>
+                        <summary>How long does a project take?</summary>
                         <div class="faq-body">
-                            <p class="ds-body">It depends on scope, but here are averages:</p>
-                            <ul class="ds-check-list">
-                                <li><strong>Landing pages:</strong> 2–3 weeks</li>
-                                <li><strong>HubSpot CRM implementation:</strong> 4–6 weeks</li>
-                                <li><strong>Headless Shopify migration:</strong> 8–12 weeks</li>
-                                <li><strong>Complete corporate site:</strong> 10–14 weeks</li>
-                                <li><strong>React Native mobile app:</strong> 10–14 weeks</li>
-                            </ul>
-                            <p class="ds-body">We provide exact timelines in our proposal after scoping your project.</p>
+                            <p class="ds-body">It depends on the scope. After the first call you receive a proposal with the timeline for your project.</p>
                         </div>
                     </details>
 
                     <details class="faq-item">
-                        <summary>What's your minimum project size?</summary>
+                        <summary>How much does a project cost?</summary>
                         <div class="faq-body">
-                            <p class="ds-body">$5,000 for standalone projects. For ongoing work, we offer retainers starting at $2,000/month.</p>
+                            <p class="ds-body">Every project gets a fixed-price proposal after the first call. The checkout and tracking audit for Shopify has a published price: USD 800, with the report in 5 business days.</p>
                         </div>
                     </details>
 
                     <details class="faq-item">
-                        <summary>Do you work with startups or only established brands?</summary>
+                        <summary>What kind of businesses do you work with?</summary>
                         <div class="faq-body">
                             <p class="ds-body">
-                                Both. We work with early-stage startups (pre-seed to Series A) and established brands ($1M+ revenue). What matters is alignment: if you value code quality, transparent communication, and business-driven engineering, we're a good fit.
+                                Growing brands and businesses, mostly in Colombia: Shopify stores, and websites for architecture firms, creative studios and service companies.
                             </p>
                         </div>
                     </details>
 
                     <details class="faq-item">
-                        <summary>Can you maintain our site after launch?</summary>
+                        <summary>Who will I work with?</summary>
                         <div class="faq-body">
-                            <p class="ds-body">Yes. We offer post-launch retainers starting at $2,000/month. All projects include 30 days of support after launch (included in project cost).</p>
+                            <p class="ds-body">The person who builds your project. The studio is run by one senior frontend engineer, who answers your messages and writes the code.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What happens after launch?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">Every project includes 30 days of support after launch.</p>
                         </div>
                     </details>
                 </div>

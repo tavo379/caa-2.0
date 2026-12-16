@@ -27,7 +27,7 @@ const isCurrent = (href: string) => {
     return clean(pathname) === clean(href) || clean(pathname).startsWith(`${clean(href)}/`);
 };
 
-const quoteLabel = currentLang === "en" ? "Get a quote" : "Cotizar";
+const quoteLabel = currentLang === "en" ? "Let's talk" : "Hablemos";
 const quoteHref = getLocalizedPath(currentLang, "contact");
 const menuLabel = currentLang === "en" ? "Open menu" : "Abrir menú";
 

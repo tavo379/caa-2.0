@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-astro";
 import CTABlock from "../../components/CTABlock.astro";
 
 const lang = "es";
-const title = "Servicios de Desarrollo E-commerce y Web | Cacao & Avocado";
+const title = "Servicios: tiendas Shopify y sitios web | Cacao & Avocado";
 const description =
-    "Desarrollo Shopify, builds WooCommerce, sitios corporativos, landing pages e integraciones HubSpot. Ingeniería de nivel senior para marcas en Colombia y EE.UU.";
+    "Tiendas Shopify, sitios web que tu equipo puede administrar, auditoría de checkout y tracking, y automatización con HubSpot. Estudio independiente en Medellín con propuestas de precio fijo.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
@@ -15,16 +15,17 @@ const description =
         <section class="ds-page-hero">
             <div class="ds-container">
                 <h1 class="ds-h1">
-                    Servicios de Desarrollo E-commerce y Web
+                    Tiendas Shopify y sitios web que tu equipo puede administrar
                 </h1>
                 <p class="ds-body-lg">
-                    Desde tiendas Shopify y builds WooCommerce hasta sitios
-                    corporativos e integraciones HubSpot — entregamos ingeniería
-                    de nivel senior para marcas en Colombia y Estados Unidos.
+                    Somos un estudio independiente en Medellín: construimos tu
+                    tienda o tu sitio para que cargue rápido, sea fácil de
+                    administrar y mida bien tus ventas, y hablas siempre con la
+                    persona que lo construye.
                 </p>
                 <div class="ds-btn-group">
                     <a href={`/${lang}/contacto`} class="ds-btn ds-btn--primary">
-                        Solicitar Cotización Gratis
+                        Cuéntanos tu proyecto
                         <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                     </a>
                 </div>
@@ -34,52 +35,50 @@ const description =
         <!-- Service Cards -->
         <section class="ds-section ds-section--subtle ds-section--border-b">
             <div class="ds-container">
-                <span class="ds-label">Nuestros Servicios</span>
-                <h2 class="ds-h2 section-title">Tres especialidades principales. Un equipo integrado.</h2>
+                <span class="ds-label">Servicios</span>
+                <h2 class="ds-h2 section-title">Elige según lo que necesitas</h2>
 
                 <div class="ds-grid-3">
                     <div class="ds-service-card">
-                        <p class="ds-service-card__title">Desarrollo Shopify</p>
+                        <p class="ds-service-card__title">Una tienda Shopify que vende</p>
                         <p class="ds-service-card__body">
-                            Construimos tiendas Shopify custom desde cero —
-                            desarrollo de temas, integraciones de apps,
-                            personalización de checkout y arquitectura headless
-                            con Hydrogen y Remix. Ya sea que estés lanzando tu
-                            primera tienda o migrando desde otra plataforma,
-                            manejamos el build completo.
+                            Construimos tu tienda Shopify o mejoramos la que ya
+                            tienes: tema, catálogo, pagos, envíos y checkout.
+                            Al terminar, tu equipo puede cambiar productos,
+                            precios y contenido por su cuenta.
                         </p>
                         <ul class="ds-check-list">
-                            <li>Desarrollo de tema custom o personalización de tema</li>
-                            <li>Configuración de catálogo y arquitectura de colecciones</li>
-                            <li>Integración de pasarelas de pago y envío</li>
-                            <li>Optimización de checkout y mejoras de conversión</li>
-                            <li>Integraciones de apps (reseñas, suscripciones, fidelidad, etc.)</li>
+                            <li>Tema a medida o ajustes sobre tu tema actual</li>
+                            <li>Catálogo y colecciones organizados</li>
+                            <li>Pasarelas de pago y envíos configurados</li>
+                            <li>Checkout revisado y ventas bien medidas</li>
+                            <li>Integración de apps (reseñas, suscripciones, fidelización)</li>
+                            <li>Migración desde otra plataforma</li>
                         </ul>
                         <div class="ds-pill-group">
                             <span class="ds-pill">Shopify</span>
-                            <span class="ds-pill">Hydrogen</span>
-                            <span class="ds-pill">Remix</span>
                             <span class="ds-pill">Liquid</span>
+                            <span class="ds-pill">Hydrogen</span>
                             <span class="ds-pill">React</span>
                         </div>
                         <a href="/es/servicios/ecommerce-engineering" class="ds-btn ds-btn--outline card-cta">
-                            Ver Servicio
+                            Ver servicio
                             <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                         </a>
                     </div>
 
                     <div class="ds-service-card">
-                        <p class="ds-service-card__title">Sitios Corporativos y Portafolios</p>
+                        <p class="ds-service-card__title">Un sitio web que tu equipo puede administrar</p>
                         <p class="ds-service-card__body">
-                            Sitios corporativos de alto rendimiento, portafolios
-                            creativos y sitios de presentación construidos con
-                            frameworks modernos. Rápidos, limpios y con CMS que
-                            tu equipo puede manejar independientemente.
+                            Sitios para firmas de arquitectura, estudios
+                            creativos y empresas de servicios. Cargan rápido y
+                            traen un gestor de contenido para que tu equipo
+                            publique y edite por su cuenta.
                         </p>
                         <ul class="ds-check-list">
-                            <li>Firmas de arquitectura, estudios creativos, empresas B2B</li>
-                            <li>Rápido, limpio y fácil de gestionar para tu equipo</li>
-                            <li>Puntuaciones Lighthouse 85+ en cada entrega</li>
+                            <li>Sitios corporativos, portafolios y landing pages</li>
+                            <li>Gestor de contenido configurado para tu equipo</li>
+                            <li>Meta de rendimiento: 85 o más en Lighthouse</li>
                         </ul>
                         <div class="ds-pill-group">
                             <span class="ds-pill">Astro</span>
@@ -89,39 +88,13 @@ const description =
                             <span class="ds-pill">React</span>
                         </div>
                         <a href="/es/servicios/web-development" class="ds-btn ds-btn--outline card-cta">
-                            Ver Servicio
+                            Ver servicio
                             <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                         </a>
                     </div>
 
                     <div class="ds-service-card">
-                        <p class="ds-service-card__title">Desarrollo HubSpot y Automatización</p>
-                        <p class="ds-service-card__body">
-                            Sitios HubSpot CMS, implementaciones CRM y workflows
-                            de automatización de marketing. Conectamos tu sitio
-                            web con tu pipeline de ventas y construimos
-                            automatización que le ahorra horas semanales a tu
-                            equipo.
-                        </p>
-                        <ul class="ds-check-list">
-                            <li>Empresas B2B, marcas SaaS y cualquier negocio que use HubSpot</li>
-                            <li>Setup de CRM, lead scoring y campañas de nurture</li>
-                            <li>Integraciones de sistemas (Shopify, procesadores de pago, APIs)</li>
-                        </ul>
-                        <div class="ds-pill-group">
-                            <span class="ds-pill">HubSpot CMS</span>
-                            <span class="ds-pill">HubL</span>
-                            <span class="ds-pill">HubSpot API</span>
-                            <span class="ds-pill">Node.js</span>
-                        </div>
-                        <a href="/es/servicios/hubspot-automation" class="ds-btn ds-btn--outline card-cta">
-                            Ver Servicio
-                            <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
-                        </a>
-                    </div>
-
-                    <div class="ds-service-card card-wide">
-                        <p class="ds-service-card__title">Auditoría de Checkout y Tracking</p>
+                        <p class="ds-service-card__title">Auditoría de checkout y tracking para Shopify</p>
                         <p class="ds-service-card__body">
                             Revisamos checkout, pixels y conversiones en GA4,
                             Meta y Google Ads para confirmar que tu tienda Shopify
@@ -141,7 +114,31 @@ const description =
                             <span class="ds-pill">Google Ads</span>
                         </div>
                         <a href="/es/servicios/auditoria-checkout-tracking" class="ds-btn ds-btn--outline card-cta">
-                            Ver Servicio
+                            Ver servicio
+                            <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
+                        </a>
+                    </div>
+
+                    <div class="ds-service-card card-wide">
+                        <p class="ds-service-card__title">HubSpot y automatización</p>
+                        <p class="ds-service-card__body">
+                            Conectamos tu sitio o tu tienda con HubSpot para que
+                            los formularios y contactos lleguen a tu CRM, y
+                            automatizamos las tareas que tu equipo repite cada
+                            semana.
+                        </p>
+                        <ul class="ds-check-list">
+                            <li>Formularios y contactos conectados al CRM</li>
+                            <li>Flujos automáticos de correo y seguimiento</li>
+                            <li>Integración con Shopify y otras herramientas</li>
+                        </ul>
+                        <div class="ds-pill-group">
+                            <span class="ds-pill">HubSpot</span>
+                            <span class="ds-pill">HubSpot API</span>
+                            <span class="ds-pill">Node.js</span>
+                        </div>
+                        <a href="/es/servicios/hubspot-automation" class="ds-btn ds-btn--outline card-cta">
+                            Ver servicio
                             <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                         </a>
                     </div>
@@ -149,71 +146,108 @@ const description =
             </div>
         </section>
 
-        <!-- Process -->
+        <!-- Why Work With Us -->
         <section class="ds-section ds-section--border-b">
             <div class="ds-container">
-                <span class="ds-label">Nuestro Proceso</span>
-                <h2 class="ds-h2 section-title">Cómo Funciona un Proyecto</h2>
+                <span class="ds-label">Por qué nosotros</span>
+                <h2 class="ds-h2 section-title">Por qué trabajar con nosotros</h2>
+                <p class="ds-body-lg why-intro">
+                    Aplicamos a tu proyecto los hábitos de ingeniería de los
+                    proyectos grandes, con trato directo, alcance fijo y precio
+                    fijo.
+                </p>
+                <div class="ds-grid-3">
+                    <div class="ds-principle">
+                        <p class="ds-principle__title">Hablas con quien construye</p>
+                        <p class="ds-principle__body">
+                            El estudio lo fundó y lo dirige un ingeniero
+                            frontend senior. La persona que responde tu correo
+                            es la misma que escribe el código.
+                        </p>
+                    </div>
+                    <div class="ds-principle">
+                        <p class="ds-principle__title">Experiencia en proyectos grandes</p>
+                        <p class="ds-principle__body">
+                            La trayectoria del fundador es Shopify y frontend
+                            en proyectos de e-commerce a gran escala para marcas
+                            internacionales, como parte de equipos de
+                            consultoría. Esos hábitos de orden, rendimiento y
+                            medición llegan a tu proyecto.
+                        </p>
+                    </div>
+                    <div class="ds-principle">
+                        <p class="ds-principle__title">Alcance y precio fijos</p>
+                        <p class="ds-principle__body">
+                            Después de la llamada inicial recibes una propuesta
+                            con alcance, plazos y precio fijo. Estamos en
+                            Medellín y trabajamos en español e inglés.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="ds-section ds-section--subtle ds-section--border-b">
+            <div class="ds-container">
+                <span class="ds-label">Proceso</span>
+                <h2 class="ds-h2 section-title">Cómo funciona un proyecto</h2>
                 <p class="ds-body-lg process-intro">
-                    Cada proyecto es diferente, pero nuestro enfoque es
-                    consistente: entender el objetivo de negocio primero,
-                    luego diseñar la solución técnica.
+                    Primero entendemos el objetivo de tu negocio y después
+                    definimos la solución técnica.
                 </p>
 
                 <div class="process-steps">
                     <div class="ds-step">
                         <p class="ds-step__number">01</p>
-                        <p class="ds-step__title">Llamada de Discovery (Gratis)</p>
+                        <p class="ds-step__title">Llamada inicial</p>
                         <p class="ds-step__body">
-                            30 minutos para entender tu proyecto, objetivos y
-                            timeline. Te diremos honestamente si somos el
-                            equipo adecuado.
+                            30 minutos para conocer tu proyecto, tus objetivos
+                            y tus plazos. Al final te decimos con franqueza si
+                            somos la opción adecuada.
                         </p>
                         <span class="ds-step__badge">Gratis</span>
                     </div>
 
                     <div class="ds-step">
                         <p class="ds-step__number">02</p>
-                        <p class="ds-step__title">Propuesta y Alcance</p>
+                        <p class="ds-step__title">Propuesta y alcance</p>
                         <p class="ds-step__body">
-                            Propuesta detallada con alcance, timeline y precio
-                            fijo. Sin estimados vagos — sabes exactamente qué
-                            estás obteniendo antes de comprometerte.
+                            Recibes una propuesta con alcance, plazos y precio
+                            fijo, para que sepas qué vas a recibir antes de
+                            decidir.
                         </p>
-                        <span class="ds-step__badge">3–5 días</span>
+                        <span class="ds-step__badge">Precio fijo</span>
                     </div>
 
                     <div class="ds-step">
                         <p class="ds-step__number">03</p>
                         <p class="ds-step__title">Construcción</p>
                         <p class="ds-step__body">
-                            Desarrollo ágil con actualizaciones semanales,
-                            demos y un tablero de proyecto compartido. Ves el
-                            progreso en tiempo real.
+                            Trabajamos por etapas y cada semana recibes un
+                            avance con lo construido hasta ese momento.
                         </p>
-                        <span class="ds-step__badge">4–12 semanas</span>
+                        <span class="ds-step__badge">Avances semanales</span>
                     </div>
 
                     <div class="ds-step">
                         <p class="ds-step__number">04</p>
-                        <p class="ds-step__title">Lanzamiento y Soporte</p>
+                        <p class="ds-step__title">Lanzamiento y soporte</p>
                         <p class="ds-step__body">
-                            Lanzamiento coordinado con 30 días de soporte
-                            incluido. No desaparecemos después de la entrega.
+                            Coordinamos el lanzamiento contigo e incluimos 30
+                            días de soporte después de publicar.
                         </p>
-                        <span class="ds-step__badge">Continuo</span>
+                        <span class="ds-step__badge">30 días de soporte</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <CTABlock
-            title="¿Listo Para Iniciar?"
-            subtitle="Cuéntanos sobre tu proyecto y respondemos en 24 horas con un enfoque técnico y un presupuesto claro."
-            primaryButtonText="Iniciar un Proyecto"
+            title="¿Tienes un proyecto en mente?"
+            subtitle="Escríbenos y respondemos en 24 horas. Después de la llamada inicial recibes una propuesta de precio fijo."
+            primaryButtonText="Cuéntanos tu proyecto"
             primaryButtonLink={`/${lang}/contacto`}
-            secondaryButtonText="Agendar una Llamada"
-            secondaryButtonLink={`/${lang}/contacto`}
         />
     </main>
 </Layout>
@@ -223,6 +257,7 @@ const description =
         margin-bottom: var(--space-10);
     }
 
+    .why-intro,
     .process-intro {
         max-width: 700px;
         margin-bottom: var(--space-12);

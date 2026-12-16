@@ -3,10 +3,9 @@ import Layout from "../../layouts/Layout.astro";
 import { ArrowRight } from "lucide-astro";
 
 const lang = "es";
-const title =
-    "Contacto | Agenda una Llamada o Envía Detalles del Proyecto | Cacao & Avocado";
+const title = "Contacto: cuéntanos tu proyecto | Cacao & Avocado";
 const description =
-    "Ponte en contacto para ingeniería de e-commerce, desarrollo web o automatización HubSpot. Tiempo de respuesta de 24 horas. Basados en Medellín, compatibles EST/CST. Inglés y español.";
+    "Cuéntanos tu proyecto de tienda Shopify o sitio web. Respondemos en 24 horas y hablas con la persona que lo va a construir. Estudio en Medellín, en español e inglés.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
@@ -14,12 +13,11 @@ const description =
         <!-- Hero -->
         <section class="ds-page-hero">
             <div class="ds-container">
-                <h1 class="ds-h1">Hablemos de Tu Proyecto</h1>
+                <h1 class="ds-h1">Cuéntanos tu proyecto</h1>
                 <p class="ds-body-lg">
-                    Agenda una llamada rápida o envíanos los detalles de tu
-                    proyecto. Normalmente respondemos en 24 horas con un enfoque
-                    técnico y estimado de costo — sin discurso de ventas, solo
-                    perspectiva ingenieril.
+                    Escríbenos o agenda una llamada. Respondemos en 24 horas y
+                    hablas directamente con la persona que va a construir tu
+                    proyecto.
                 </p>
             </div>
         </section>
@@ -27,20 +25,19 @@ const description =
         <!-- Contact Options -->
         <section class="ds-section ds-section--subtle ds-section--border-b">
             <div class="ds-container">
-                <p class="ds-body options-lead">Elige cómo te gustaría conectar:</p>
+                <p class="ds-body options-lead">Elige cómo prefieres empezar:</p>
 
                 <div class="contact-grid">
                     <div class="contact-option">
-                        <p class="ds-h3">Agenda una Llamada de Discovery</p>
+                        <p class="ds-h3">Agenda una llamada inicial</p>
                         <p class="ds-body">
-                            Llamada de video de 30 minutos para discutir tu
-                            proyecto, responder preguntas técnicas y explorar si
-                            somos un buen fit. Sin compromiso requerido.
+                            Videollamada gratuita de 30 minutos para conocer tu
+                            proyecto y resolver tus preguntas técnicas.
                         </p>
                         <ul class="ds-check-list">
-                            <li>Discusión técnica (no un discurso de ventas)</li>
-                            <li>Estimado de cronograma y costo aproximado</li>
-                            <li>Próximos pasos si seguimos adelante</li>
+                            <li>Hablas con quien va a construir tu proyecto</li>
+                            <li>Una primera idea de alcance y plazos</li>
+                            <li>Los pasos siguientes, si decides continuar</li>
                         </ul>
                         <a
                             href="https://calendly.com/cacaoandavocado"
@@ -48,16 +45,16 @@ const description =
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Agendar en Calendly
+                            Agendar llamada
                             <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                         </a>
                     </div>
 
                     <div class="contact-option">
-                        <p class="ds-h3">Enviar Detalles del Proyecto</p>
+                        <p class="ds-h3">Envía los detalles de tu proyecto</p>
                         <p class="ds-body">
-                            ¿Prefieres escribirlo? Cuéntanos sobre tu proyecto y
-                            responderemos en 24 horas.
+                            Si prefieres escribir, cuéntanos qué necesitas y
+                            respondemos en 24 horas.
                         </p>
                         <form class="contact-form" name="contact-es" netlify>
                             <input
@@ -78,21 +75,20 @@ const description =
                                 placeholder="Nombre de la empresa (opcional)"
                             />
                             <select name="servicio" required>
-                                <option value="">Servicio necesitado*</option>
-                                <option>Ingeniería E-commerce</option>
-                                <option>Desarrollo Web y CMS</option>
-                                <option>CRM y Automatización HubSpot</option>
-                                <option>Múltiples Servicios</option>
+                                <option value="">¿Qué necesitas?*</option>
+                                <option>Tienda Shopify</option>
+                                <option>Sitio web</option>
+                                <option>HubSpot y automatización</option>
+                                <option>Auditoría de checkout y tracking</option>
                                 <option>No estoy seguro todavía</option>
                             </select>
                             <select name="presupuesto" required>
-                                <option value="">Rango de presupuesto*</option>
-                                <option>Menos de $10k</option>
-                                <option>$10k - $25k</option>
-                                <option>$25k - $50k</option>
-                                <option>$50k - $100k</option>
-                                <option>$100k+</option>
-                                <option>Necesito ayuda estimando</option>
+                                <option value="">Presupuesto aproximado*</option>
+                                <option value="menos-2000">Menos de USD 2.000</option>
+                                <option value="2000-5000">USD 2.000 – 5.000</option>
+                                <option value="5000-15000">USD 5.000 – 15.000</option>
+                                <option value="mas-15000">Más de USD 15.000</option>
+                                <option value="no-se">Todavía no lo sé</option>
                             </select>
                             <textarea
                                 name="descripcion"
@@ -101,13 +97,13 @@ const description =
                                 required></textarea>
                             <select name="cronograma">
                                 <option value="">Cronograma (opcional)</option>
-                                <option>ASAP (1-2 semanas)</option>
+                                <option>Lo antes posible</option>
                                 <option>1-2 meses</option>
                                 <option>2-3 meses</option>
-                                <option>Flexible / Solo explorando</option>
+                                <option>Flexible, estoy explorando</option>
                             </select>
                             <button type="submit" class="ds-btn ds-btn--primary">
-                                Enviar Brief del Proyecto
+                                Enviar mensaje
                                 <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
                             </button>
                         </form>
@@ -117,27 +113,73 @@ const description =
         </section>
 
         <!-- Direct Contact -->
-        <section class="ds-section">
+        <section class="ds-section ds-section--border-b">
             <div class="ds-container">
-                <span class="ds-label">Contacto Directo</span>
-                <h2 class="ds-h2 info-title">O Contáctanos Directamente</h2>
+                <span class="ds-label">Contacto directo</span>
+                <h2 class="ds-h2 info-title">O escríbenos directamente</h2>
                 <div class="info-grid">
                     <div class="info-item">
-                        <p class="info-key">Email</p>
+                        <p class="info-key">Correo</p>
                         <p class="ds-body">hello@cacaoandavocado.co</p>
                     </div>
                     <div class="info-item">
-                        <p class="info-key">Ubicados en</p>
+                        <p class="info-key">Ubicación</p>
                         <p class="ds-body">Medellín, Colombia</p>
                     </div>
                     <div class="info-item">
-                        <p class="info-key">Zona Horaria</p>
-                        <p class="ds-body">GMT-5 (compatible EST/CST)</p>
+                        <p class="info-key">Zona horaria</p>
+                        <p class="ds-body">Hora de Colombia (GMT-5)</p>
                     </div>
                     <div class="info-item">
                         <p class="info-key">Idiomas</p>
-                        <p class="ds-body">Inglés y Español</p>
+                        <p class="ds-body">Español e inglés</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="ds-section ds-section--subtle">
+            <div class="ds-container">
+                <span class="ds-label">Preguntas</span>
+                <h2 class="ds-h2 info-title">Preguntas frecuentes</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>¿Cuánto tarda un proyecto?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">Depende del alcance. Después de la llamada inicial recibes una propuesta con los plazos de tu proyecto.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Cuánto cuesta un proyecto?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">Cada proyecto recibe una propuesta de precio fijo después de la llamada inicial. La auditoría de checkout y tracking para Shopify tiene precio publicado: USD 800, con informe en 5 días hábiles.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Con qué tipo de negocios trabajan?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">
+                                Con marcas y negocios en crecimiento, sobre todo en Colombia: tiendas Shopify y sitios para firmas de arquitectura, estudios creativos y empresas de servicios.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Con quién voy a trabajar?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">Con la persona que construye tu proyecto. El estudio lo dirige un ingeniero frontend senior, que responde tus mensajes y escribe el código.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Qué pasa después del lanzamiento?</summary>
+                        <div class="faq-body">
+                            <p class="ds-body">Todos los proyectos incluyen 30 días de soporte después del lanzamiento.</p>
+                        </div>
+                    </details>
                 </div>
             </div>
         </section>
@@ -221,6 +263,50 @@ const description =
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: var(--space-1);
+    }
+
+    /* FAQ rules mirrored from the English contact page */
+    .faq-list {
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+    }
+
+    .faq-item summary {
+        font-family: var(--font-display);
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--fg);
+        list-style: none;
+        padding: var(--space-5) 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-4);
+    }
+
+    .faq-item summary::after {
+        content: "+";
+        color: var(--accent);
+        font-size: var(--text-xl);
+        flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+        content: "−";
+    }
+
+    .faq-body {
+        padding-bottom: var(--space-5);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
     }
 
     @media (max-width: 768px) {
