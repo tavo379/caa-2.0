@@ -1,0 +1,196 @@
+---
+// Shared shell for the small index pages that list sub-projects (lab, clients).
+// Cards go in the default slot as <a class="hub-card"> elements.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import favicon from '../brand/favicon.svg?no-inline';
+import logo from '../brand/caa-logo.svg?url';
+
+interface Props {
+  title: string;
+  description: string;
+  kicker: string;
+  heading: string;
+  lede: string;
+  footer: string;
+  lang?: string;
+  /** Hubs list personal or client material, so they stay out of search by default. */
+  noindex?: boolean;
+}
+
+const { title, description, kicker, heading, lede, footer, lang = 'es', noindex = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+  </head>
+  <body class="hub">
+    <header class="hub-wrap hub-header">
+      <img class="hub-logo" src={logo} alt="Cacao & Avocado" />
+      <p class="hub-kicker">{kicker}</p>
+      <h1>{heading}</h1>
+      <p class="hub-lede">{lede}</p>
+    </header>
+
+    <main class="hub-wrap hub-main">
+      <div class="hub-grid">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="hub-footer">
+      <p>{footer}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .hub {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hub-wrap {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-inline: var(--space-6);
+  }
+
+  .hub-header {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .hub-logo {
+    height: 20px;
+    width: auto;
+    display: block;
+  }
+
+  .hub-kicker {
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+
+  .hub h1 {
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--fg-strong);
+  }
+
+  .hub-lede {
+    max-width: 520px;
+    margin-top: var(--space-4);
+    color: var(--fg-soft);
+  }
+
+  .hub-main {
+    flex: 1;
+    padding-bottom: var(--space-24);
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-5);
+    counter-reset: hub-card;
+  }
+
+  .hub-card {
+    display: block;
+    padding: var(--space-6);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    counter-increment: hub-card;
+    transition:
+      transform 0.25s var(--ease-out-expo),
+      border-color 0.25s var(--ease-out-expo);
+  }
+
+  .hub-card::before {
+    content: counter(hub-card, decimal-leading-zero);
+    display: block;
+    margin-bottom: var(--space-8);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+  }
+
+  .hub-card:hover,
+  .hub-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .hub-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-medium);
+    color: var(--fg-strong);
+  }
+
+  .hub-card p {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--fg-soft);
+  }
+
+  .hub-card .hub-card-cta {
+    display: inline-block;
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hub-footer {
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-card {
+      transition: none;
+    }
+  }
+</style>
