@@ -8,6 +8,8 @@ interface InvoiceDetailPageProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Factura' }
+
 export default async function InvoiceDetailPage({ params }: InvoiceDetailPageProps) {
     const { id } = await params
     const supabase = await createClient()

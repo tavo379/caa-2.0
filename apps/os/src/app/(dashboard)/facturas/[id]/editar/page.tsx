@@ -8,6 +8,8 @@ interface EditInvoicePageProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Editar factura' }
+
 export default async function EditInvoicePage({ params }: EditInvoicePageProps) {
     const { id } = await params
     const supabase = await createClient()

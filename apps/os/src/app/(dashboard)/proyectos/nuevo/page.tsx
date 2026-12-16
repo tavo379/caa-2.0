@@ -3,6 +3,8 @@ import { createClient } from '@/lib/supabase/server'
 import { es } from '@/i18n/es'
 import { ProjectForm } from '@/components/ProjectForm'
 
+export const metadata = { title: 'Nuevo proyecto' }
+
 export default async function NewProjectPage() {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()

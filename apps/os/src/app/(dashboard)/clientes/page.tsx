@@ -4,6 +4,8 @@ import { es } from '@/i18n/es'
 import { ClientDeleteButton } from './ClientDeleteButton'
 import { Users, Plus, Pencil, Search, Building2, Mail, CreditCard } from 'lucide-react'
 
+export const metadata = { title: 'Clientes' }
+
 export default async function ClientsPage() {
     const supabase = await createClient()
 

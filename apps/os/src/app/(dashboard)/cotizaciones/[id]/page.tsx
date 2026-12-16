@@ -13,6 +13,8 @@ interface QuoteDetailPageProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Cotización' }
+
 export default async function QuoteDetailPage({ params }: QuoteDetailPageProps) {
     const { id } = await params
     const supabase = await createClient()

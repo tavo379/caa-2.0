@@ -7,6 +7,8 @@ interface InvoicesPageProps {
     searchParams: Promise<{ status?: string; client?: string }>
 }
 
+export const metadata = { title: 'Facturas' }
+
 export default async function InvoicesPage({ searchParams }: InvoicesPageProps) {
     const { status, client } = await searchParams
     const supabase = await createClient()

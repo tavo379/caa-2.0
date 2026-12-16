@@ -1,10 +1,11 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import logo from '@repo/ui/brand/caa-logo.svg'
 import { es } from '@/i18n/es'
-import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator } from 'lucide-react'
+import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator, Menu, X } from 'lucide-react'
 
 interface SidebarProps {
     userEmail?: string
@@ -12,6 +13,21 @@ interface SidebarProps {
 
 export function Sidebar({ userEmail }: SidebarProps) {
     const pathname = usePathname()
+    const [open, setOpen] = useState(false)
+
+    // Close the mobile drawer after navigating.
+    useEffect(() => {
+        setOpen(false)
+    }, [pathname])
+
+    useEffect(() => {
+        if (!open) return
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setOpen(false)
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [open])
 
     const navItems = [
         { href: '/', label: es.nav.dashboard, icon: LayoutDashboard },
@@ -24,7 +40,25 @@ export function Sidebar({ userEmail }: SidebarProps) {
     ]
 
     return (
-        <aside className="sidebar">
+        <>
+        <header className="mobile-bar">
+            <Link href="/" className="sidebar-brand" aria-label={es.app.name}>
+                <img src={logo.src} alt="Cacao & Avocado" />
+                <span>OS</span>
+            </Link>
+            <button
+                type="button"
+                className="mobile-bar-toggle"
+                aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={open}
+                aria-controls="app-sidebar"
+                onClick={() => setOpen((v) => !v)}
+            >
+                {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+        </header>
+        {open && <div className="sidebar-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
+        <aside id="app-sidebar" className={`sidebar ${open ? 'open' : ''}`}>
             <div className="sidebar-header">
                 <Link href="/" className="sidebar-brand" aria-label={es.app.name}>
                     <img src={logo.src} alt="Cacao & Avocado" />
@@ -45,12 +79,13 @@ export function Sidebar({ userEmail }: SidebarProps) {
                 </div>
                 {navItems.map((item) => {
                     const Icon = item.icon
-                    const isActive = pathname === item.href
+                    const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
                     return (
                         <Link
                             key={item.href}
                             href={item.href}
                             className={`nav-link ${isActive ? 'active' : ''}`}
+                            aria-current={isActive ? 'page' : undefined}
                         >
                             <Icon size={20} />
                             <span>{item.label}</span>
@@ -88,5 +123,6 @@ export function Sidebar({ userEmail }: SidebarProps) {
                 </form>
             </div>
         </aside>
+        </>
     )
 }
