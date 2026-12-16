@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
 import SeedToStore from "../../components/SeedToStore.astro";
+import Standards from "../../components/Standards.astro";
 import AuditBanner from "../../components/AuditBanner.astro";
 import ProjectsHome from "../../components/ProjectsHome.astro";
 import MetricsSection from "../../components/MetricsSection.astro";
@@ -13,21 +14,39 @@ const lang = "es";
 const t = ui[lang];
 
 const title =
-    "Cacao & Avocado | Tiendas Shopify y sitios web | Medellín";
+    "Cacao & Avocado | Tu marca, construida como las grandes";
 const description =
-    "Estudio independiente en Medellín. Construimos tiendas Shopify y sitios web rápidos, fáciles de administrar y que miden bien lo que venden.";
+    "Estudio de e-commerce y web en Medellín. Construimos tiendas Shopify y sitios web con el oficio que aprendimos dentro de los equipos de marcas internacionales.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
     <main>
         <Hero
-            title={`Tiendas Shopify y sitios web <span class="accent">bien construidos</span>`}
-            subtitle="Somos un estudio independiente en Medellín. Trabajamos con marcas en crecimiento para que su tienda o su sitio cargue rápido, lo pueda administrar su propio equipo y mida bien lo que vende."
+            title={`Tu marca, construida <span class="accent">como las grandes</span>`}
+            subtitle="Aprendimos a construir e-commerce dentro de los equipos de marcas internacionales. Hoy hacemos ese mismo trabajo para marcas que están creciendo: tiendas Shopify y sitios web que cargan rápido, venden y se miden todos los días."
             ctaPrimary="Cuéntanos tu proyecto"
             ctaPrimaryHref={`/${lang}/contacto`}
             ctaSecondary="Ver servicios"
             ctaSecondaryHref="#servicios"
             lang={lang}
+        />
+        <Standards
+            title="Tres cosas que una marca grande no deja pasar"
+            intro="En los equipos de e-commerce de las marcas grandes estas tres cosas se revisan cada semana. En la mayoría de los negocios que están creciendo, nadie las mira. Las ponemos en tu proyecto desde el primer día."
+            items={[
+                {
+                    title: "Un sitio lento",
+                    body: "Cada segundo de espera se paga en visitas que se van. Medimos la velocidad de cada página antes de publicarla y te entregamos el resultado.",
+                },
+                {
+                    title: "Reportes que no cuadran",
+                    body: "Si Shopify dice una cosa y tus anuncios otra, tus campañas están aprendiendo con datos malos. Dejamos las ventas conciliadas con GA4, Meta y Google Ads.",
+                },
+                {
+                    title: "Depender del desarrollador",
+                    body: "Cambiar un banner o subir un producto no debería costarte una factura. Recibes un sitio que tu equipo edita solo, con una sesión para aprender a usarlo.",
+                },
+            ]}
         />
         <SeedToStore lang={lang} />
         <AuditBanner
@@ -39,14 +58,14 @@ const description =
         />
         <ProjectsHome
             title={t["projects.title"]}
-            intro="Sitios que construimos para negocios de arquitectura, diseño, bienes raíces y marcas locales. Todos están en línea."
+            intro="Ocho proyectos publicados para firmas de arquitectura, estudios creativos, bienes raíces y marcas locales. Entra y navega cada uno."
             viewAll={t["projects.viewAll"]}
             viewProject={t["projects.viewProject"]}
             empty={t["projects.empty"]}
             lang={lang}
         />
         <MetricsSection
-            title="Cómo trabajamos"
+            title="Nuestros compromisos"
             metric1Number="1"
             metric1Label="Persona de contacto: quien responde tu correo es quien construye tu proyecto"
             metric2Number="24 h"
@@ -61,8 +80,8 @@ const description =
             subtitle="Elegimos la herramienta según el proyecto. Estas son las plataformas y frameworks que usamos para construir tiendas y sitios."
         />
         <CTABlock
-            title="¿Tienes un proyecto en mente?"
-            subtitle="Cuéntanos qué necesitas. Respondemos en 24 horas con un enfoque técnico y, después de una llamada, una propuesta de precio fijo."
+            title="¿Tu sitio está a la altura de tu marca?"
+            subtitle="Cuéntanos qué vendes y qué te está frenando. En 24 horas te respondemos con un enfoque técnico, y después de una llamada, con una propuesta de precio fijo."
             primaryButtonText="Cuéntanos tu proyecto"
             primaryButtonLink={`/${lang}/contacto`}
         />

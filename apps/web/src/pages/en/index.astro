@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
 import SeedToStore from "../../components/SeedToStore.astro";
+import Standards from "../../components/Standards.astro";
 import AboutHome from "../../components/AboutHome.astro";
 import AuditBanner from "../../components/AuditBanner.astro";
 import ProjectsHome from "../../components/ProjectsHome.astro";
@@ -14,21 +15,39 @@ const lang = "en";
 const t = ui[lang];
 
 const title =
-    "Cacao & Avocado | Shopify stores and websites | Medellín";
+    "Cacao & Avocado | Your brand, built like the big ones";
 const description =
-    "Independent studio in Medellín. We build Shopify stores and websites that load fast, are easy to manage and measure sales correctly.";
+    "E-commerce and web studio in Medellín. We build Shopify stores and websites with the craft we learned inside the teams of international brands.";
 ---
 
 <Layout title={title} description={description} lang={lang}>
     <main>
         <Hero
-            title={`Shopify stores and websites, <span class="accent">built properly</span>`}
-            subtitle="We are an independent studio in Medellín. We work with growing brands so their store or site loads fast, can be run by their own team and measures sales correctly."
+            title={`Your brand, built <span class="accent">like the big ones</span>`}
+            subtitle="We learned to build e-commerce inside the teams of international brands. Today we do that same work for brands that are growing: Shopify stores and websites that load fast, sell and get measured every day."
             ctaPrimary="Tell us about your project"
             ctaPrimaryHref={`/${lang}/contact`}
             ctaSecondary="See services"
             ctaSecondaryHref="#servicios"
             lang={lang}
+        />
+        <Standards
+            title="Three things a big brand never lets slide"
+            intro="Inside the e-commerce teams of big brands, these three things are checked every week. In most growing businesses, nobody looks at them. We put them into your project from day one."
+            items={[
+                {
+                    title: "A slow site",
+                    body: "Every second of waiting is paid for in visitors who leave. We measure the speed of every page before it goes live and hand you the result.",
+                },
+                {
+                    title: "Reports that don't match",
+                    body: "If Shopify says one thing and your ads say another, your campaigns are learning from bad data. We leave sales reconciled with GA4, Meta and Google Ads.",
+                },
+                {
+                    title: "Depending on the developer",
+                    body: "Changing a banner or adding a product should not cost you an invoice. You get a site your team edits alone, with a session to learn how.",
+                },
+            ]}
         />
         <SeedToStore lang={lang} />
         <AuditBanner
@@ -40,14 +59,14 @@ const description =
         />
         <ProjectsHome
             title={t["projects.title"]}
-            intro="Sites we built for architecture, design and real-estate businesses and local brands. All of them are live."
+            intro="Eight published projects for architecture firms, creative studios, real estate and local brands. Open each one and browse it."
             viewAll={t["projects.viewAll"]}
             viewProject={t["projects.viewProject"]}
             empty={t["projects.empty"]}
             lang={lang}
         />
         <MetricsSection
-            title="How we work"
+            title="Our commitments"
             metric1Number="1"
             metric1Label="Point of contact: the person who answers your email builds your project"
             metric2Number="24 h"
@@ -62,8 +81,8 @@ const description =
             subtitle="We pick the tool to fit the project. These are the platforms and frameworks we use to build stores and sites."
         />
         <CTABlock
-            title="Have a project in mind?"
-            subtitle="Tell us what you need. We reply within 24 hours with a technical approach and, after a call, a fixed-price proposal."
+            title="Is your site as good as your brand?"
+            subtitle="Tell us what you sell and what is holding you back. We reply within 24 hours with a technical approach and, after a call, a fixed-price proposal."
             primaryButtonText="Tell us about your project"
             primaryButtonLink={`/${lang}/contact`}
         />

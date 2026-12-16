@@ -1,0 +1,119 @@
+---
+/**
+ * The studio's point of view: the three things large e-commerce teams watch
+ * every week, stated as the standard each project is built to.
+ */
+interface Item {
+    title: string;
+    body: string;
+}
+
+interface Props {
+    title: string;
+    intro: string;
+    items: Item[];
+}
+
+const { title, intro, items } = Astro.props;
+---
+
+<section class="ds-section ds-section--border-b standards">
+    <div class="ds-container">
+        <div class="standards-head">
+            <h2 class="ds-h2">{title}</h2>
+            <p class="ds-body-lg">{intro}</p>
+        </div>
+        <ol class="standards-list">
+            {
+                items.map((item, i) => (
+                    <li class="standards-item">
+                        <span class="standards-index" aria-hidden="true">
+                            {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <h3 class="ds-h3">{item.title}</h3>
+                        <p class="ds-body">{item.body}</p>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</section>
+
+<style>
+    .standards-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: var(--space-12);
+        align-items: end;
+        margin-bottom: var(--space-16);
+    }
+
+    .standards-head h2 {
+        margin: 0;
+        max-width: 16ch;
+    }
+
+    .standards-head p {
+        margin: 0;
+        color: var(--fg-soft);
+    }
+
+    .standards-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--border);
+    }
+
+    .standards-item {
+        padding: var(--space-8) var(--space-8) 0 0;
+    }
+
+    .standards-item + .standards-item {
+        padding-left: var(--space-8);
+        border-left: 1px solid var(--border);
+    }
+
+    .standards-index {
+        display: block;
+        margin-bottom: var(--space-12);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.08em;
+        color: var(--accent);
+    }
+
+    .standards-item h3 {
+        margin: 0 0 var(--space-3);
+    }
+
+    .standards-item p {
+        margin: 0;
+        color: var(--fg-soft);
+    }
+
+    @media (max-width: 860px) {
+        .standards-head {
+            grid-template-columns: 1fr;
+            gap: var(--space-6);
+            margin-bottom: var(--space-10);
+        }
+
+        .standards-list {
+            grid-template-columns: 1fr;
+        }
+
+        .standards-item,
+        .standards-item + .standards-item {
+            padding: var(--space-8) 0;
+            border-left: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .standards-index {
+            margin-bottom: var(--space-4);
+        }
+    }
+</style>
