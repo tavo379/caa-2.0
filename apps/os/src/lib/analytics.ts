@@ -113,10 +113,10 @@ export interface Analytics {
 }
 
 const STATUS_META: Record<InvoiceStatus, { label: string; color: string }> = {
-    draft: { label: 'Borrador', color: '#71717a' },
-    sent: { label: 'Enviada', color: '#d4d4d8' },
-    paid: { label: 'Pagada', color: '#10b981' },
-    void: { label: 'Anulada', color: '#ef4444' },
+    draft: { label: 'Borrador', color: 'var(--status-draft)' },
+    sent: { label: 'Enviada', color: 'var(--status-sent)' },
+    paid: { label: 'Pagada', color: 'var(--status-paid)' },
+    void: { label: 'Anulada', color: 'var(--status-void)' },
 }
 
 const MONTH_LABELS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']

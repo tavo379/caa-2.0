@@ -10,11 +10,11 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
 }
 
 export const STATUS_COLOR: Record<ProjectStatus, string> = {
-    lead: '#a78bfa', // violeta
-    active: '#3b82f6', // azul
-    on_hold: '#f59e0b', // ámbar
-    completed: '#10b981', // verde
-    cancelled: '#ef4444', // rojo
+    lead: 'var(--info)',
+    active: 'var(--accent)',
+    on_hold: 'var(--warning)',
+    completed: 'var(--success)',
+    cancelled: 'var(--danger)',
 }
 
 // Columnas del board (orden), excluye cancelados (quedan archivados)
@@ -31,8 +31,8 @@ export const SERVICE_LABEL: Record<ProjectServiceType, string> = {
 export const SERVICE_COLOR: Record<ProjectServiceType, string> = {
     shopify: '#95bf47', // verde Shopify
     hubspot: '#ff7a59', // naranja HubSpot
-    web: '#d4d4d8',
-    other: '#71717a',
+    web: 'var(--fg-soft)',
+    other: 'var(--fg-muted)',
 }
 
 export const SERVICE_TYPES: ProjectServiceType[] = ['shopify', 'hubspot', 'web', 'other']
@@ -44,9 +44,9 @@ export const PRIORITY_LABEL: Record<ProjectPriority, string> = {
 }
 
 export const PRIORITY_COLOR: Record<ProjectPriority, string> = {
-    low: '#71717a',
-    medium: '#d4d4d8',
-    high: '#ef4444',
+    low: 'var(--fg-muted)',
+    medium: 'var(--fg-soft)',
+    high: 'var(--danger)',
 }
 
 export const PRIORITIES: ProjectPriority[] = ['low', 'medium', 'high']

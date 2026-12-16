@@ -99,7 +99,7 @@ export default async function AnaliticasPage({ searchParams }: AnaliticasPagePro
                     label="Cobrado"
                     value={fmt(a.collected)}
                     sub="Facturas pagadas"
-                    accent="#10b981"
+                    accent="var(--success)"
                 />
                 <KpiCard
                     icon={<Wallet size={18} />}
@@ -112,7 +112,7 @@ export default async function AnaliticasPage({ searchParams }: AnaliticasPagePro
                     label="Tasa de cobro"
                     value={`${formatNumber(a.collectionRate * 100, 0)}%`}
                     sub="Pagadas vs emitidas"
-                    accent={a.collectionRate >= 0.7 ? '#10b981' : a.collectionRate >= 0.4 ? '#d4d4d8' : '#ef4444'}
+                    accent={a.collectionRate >= 0.7 ? 'var(--success)' : a.collectionRate >= 0.4 ? 'var(--fg-soft)' : 'var(--danger)'}
                 />
             </div>
 
@@ -130,7 +130,7 @@ export default async function AnaliticasPage({ searchParams }: AnaliticasPagePro
                     label="Vencido"
                     value={fmt(a.overdue)}
                     sub="Pasada la fecha de pago"
-                    accent={a.overdue > 0 ? '#ef4444' : undefined}
+                    accent={a.overdue > 0 ? 'var(--danger)' : undefined}
                 />
                 <KpiCard
                     icon={<Timer size={18} />}
@@ -167,8 +167,8 @@ export default async function AnaliticasPage({ searchParams }: AnaliticasPagePro
                         })}
                     </div>
                     <div className="chart-legend">
-                        <LegendDot color="#10b981" label="Cobrado" />
-                        <LegendDot color="#3f3f46" label="Facturado (sin cobrar)" />
+                        <LegendDot color="var(--success)" label="Cobrado" />
+                        <LegendDot color="var(--border-strong)" label="Facturado (sin cobrar)" />
                     </div>
                 </div>
 
@@ -214,7 +214,7 @@ export default async function AnaliticasPage({ searchParams }: AnaliticasPagePro
                                                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                                                     <span style={{
                                                         width: 8, height: 8, borderRadius: '50%',
-                                                        background: b.key === 'current' ? '#71717a' : danger ? '#ef4444' : '#d4d4d8',
+                                                        background: b.key === 'current' ? 'var(--fg-muted)' : danger ? 'var(--danger)' : 'var(--fg-soft)',
                                                     }} />
                                                     {b.label}
                                                 </span>

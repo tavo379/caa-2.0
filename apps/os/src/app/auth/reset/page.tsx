@@ -1,5 +1,6 @@
 'use client'
 
+import logo from '@repo/ui/brand/caa-logo.svg'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -49,7 +50,7 @@ export default function ResetPasswordPage() {
         <div className="login-container">
             <div className="login-card">
                 <div className="login-logo">
-                    <img src="/logo.svg" alt="Cacao & Avocado" />
+                    <img src={logo.src} alt="Cacao & Avocado" />
                 </div>
 
                 <h1 className="login-title">{es.auth.resetTitle}</h1>
