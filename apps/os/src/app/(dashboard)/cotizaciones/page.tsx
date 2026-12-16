@@ -7,6 +7,8 @@ interface QuotesPageProps {
     searchParams: Promise<{ status?: string; client?: string }>
 }
 
+export const metadata = { title: 'Cotizaciones' }
+
 export default async function QuotesPage({ searchParams }: QuotesPageProps) {
     const { status, client } = await searchParams
     const supabase = await createClient()

@@ -21,6 +21,8 @@ interface ProjectDetailProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Proyecto' }
+
 export default async function ProjectDetailPage({ params }: ProjectDetailProps) {
     const { id } = await params
     const supabase = await createClient()

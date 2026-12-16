@@ -15,6 +15,8 @@ import {
 } from '@/lib/projects'
 import type { ProjectStatus } from '@/lib/supabase/types'
 
+export const metadata = { title: 'Proyectos' }
+
 export default async function ProjectsPage() {
     const supabase = await createClient()
 

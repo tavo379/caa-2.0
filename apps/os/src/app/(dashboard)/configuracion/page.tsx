@@ -13,6 +13,8 @@ interface SettingsPageProps {
     searchParams: Promise<{ saved?: string }>
 }
 
+export const metadata = { title: 'Configuración' }
+
 export default async function SettingsPage({ searchParams }: SettingsPageProps) {
     const { saved } = await searchParams
     const supabase = await createClient()

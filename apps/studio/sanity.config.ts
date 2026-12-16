@@ -4,22 +4,16 @@ import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemaTypes'
 import { esESLocale } from '@sanity/locale-es-es'
 import { documentInternationalization } from '@sanity/document-internationalization'
-import Logo from './components/Logo'
+import BrandIcon from './components/BrandIcon'
 import structure from './structure'
 
 export default defineConfig({
   name: 'default',
-  title: 'cacao & avocado',
+  title: 'Cacao & Avocado',
+  icon: BrandIcon,
 
   projectId: 'ldpz4q29',
   dataset: 'production',
-
-  // Custom logo
-  studio: {
-    components: {
-      logo: Logo,
-    },
-  },
 
   plugins: [
     structureTool({ structure }),

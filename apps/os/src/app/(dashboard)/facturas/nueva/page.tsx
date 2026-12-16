@@ -4,6 +4,8 @@ import { es } from '@/i18n/es'
 import { InvoiceForm } from '@/components/InvoiceForm'
 import { Users, Plus } from 'lucide-react'
 
+export const metadata = { title: 'Nueva factura' }
+
 export default async function NewInvoicePage() {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()

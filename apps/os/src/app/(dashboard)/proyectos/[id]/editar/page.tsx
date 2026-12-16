@@ -9,6 +9,8 @@ interface EditProjectProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Editar proyecto' }
+
 export default async function EditProjectPage({ params }: EditProjectProps) {
     const { id } = await params
     const supabase = await createClient()

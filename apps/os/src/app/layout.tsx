@@ -3,8 +3,9 @@ import favicon from '@repo/ui/brand/favicon.svg'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
-    title: 'Facturas - Cacao & Avocado',
-    description: 'Sistema de facturación de Cacao & Avocado',
+    title: { default: 'Cacao OS', template: '%s · Cacao OS' },
+    description: 'Sistema operativo interno de Cacao & Avocado',
+    robots: { index: false, follow: false },
     icons: { icon: favicon.src },
 }
 

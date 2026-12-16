@@ -8,6 +8,8 @@ interface EditClientPageProps {
     params: Promise<{ id: string }>
 }
 
+export const metadata = { title: 'Cliente' }
+
 export default async function EditClientPage({ params }: EditClientPageProps) {
     const { id } = await params
     const supabase = await createClient()

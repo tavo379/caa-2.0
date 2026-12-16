@@ -29,6 +29,8 @@ interface AnaliticasPageProps {
 
 const VALID_PERIODS: Period[] = ['mes', '3m', 'ytd', '12m', 'all']
 
+export const metadata = { title: 'Analíticas' }
+
 export default async function AnaliticasPage({ searchParams }: AnaliticasPageProps) {
     const params = await searchParams
     const period: Period = VALID_PERIODS.includes(params.period as Period)

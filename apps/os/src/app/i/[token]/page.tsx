@@ -9,6 +9,8 @@ interface PublicInvoicePageProps {
     params: Promise<{ token: string }>
 }
 
+export const metadata = { title: 'Factura' }
+
 export default async function PublicInvoicePage({ params }: PublicInvoicePageProps) {
     const { token } = await params
 

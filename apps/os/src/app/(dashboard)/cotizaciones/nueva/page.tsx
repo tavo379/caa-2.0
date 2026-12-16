@@ -6,6 +6,8 @@ import { getQuoteSettings } from '@/lib/quotes/data'
 import { QuoteForm } from '@/components/QuoteForm'
 import { es } from '@/i18n/es'
 
+export const metadata = { title: 'Nueva cotización' }
+
 export default async function NewQuotePage() {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
