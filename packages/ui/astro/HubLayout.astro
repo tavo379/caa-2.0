@@ -5,8 +5,11 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import favicon from '../brand/favicon.svg?no-inline';
 import logo from '../brand/caa-logo.svg?url';
+import { otherApps } from '../apps.js';
 
 interface Props {
+  /** Which app this hub is, so the footer links to the others. */
+  app: 'lab' | 'clients';
   title: string;
   description: string;
   kicker: string;
@@ -18,7 +21,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, kicker, heading, lede, footer, lang = 'es', noindex = true } = Astro.props;
+const { app, title, description, kicker, heading, lede, footer, lang = 'es', noindex = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -46,6 +49,9 @@ const { title, description, kicker, heading, lede, footer, lang = 'es', noindex 
     </main>
 
     <footer class="hub-footer">
+      <nav class="hub-apps" aria-label="Cacao & Avocado">
+        {otherApps(app).map((item) => <a href={item.url} title={item.description}>{item.label}</a>)}
+      </nav>
       <p>{footer}</p>
     </footer>
   </body>
@@ -186,6 +192,24 @@ const { title, description, kicker, heading, lede, footer, lang = 'es', noindex 
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--fg-muted);
+  }
+
+  .hub-apps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .hub-apps a {
+    color: var(--fg-soft);
+    text-decoration: none;
+  }
+
+  .hub-apps a:hover,
+  .hub-apps a:focus-visible {
+    color: var(--accent);
   }
 
   @media (prefers-reduced-motion: reduce) {

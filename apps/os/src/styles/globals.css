@@ -161,23 +161,49 @@ a:hover {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* The logo file has empty space around the wordmark (the letters sit between
+   36% and 82% of its height), so the tag is placed against the letters, not the box. */
 .sidebar-brand {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
+  align-items: center;
+  gap: 0;
   text-decoration: none;
 }
 
 .sidebar-brand img {
-  height: 18px;
+  height: 22px;
   width: auto;
+  margin-left: -5px;
 }
 
 .sidebar-brand span {
+  margin-left: -2px;
+  padding: 2px 6px;
+  border: 1px solid var(--accent-2);
+  border-radius: var(--radius-full, 999px);
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: 10px;
+  line-height: 1;
   color: var(--accent-2);
   letter-spacing: 0.08em;
+  transform: translateY(2px);
+}
+
+.nav-section-label {
+  margin: var(--space-6) 0 var(--space-2);
+  padding-left: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-link-external {
+  justify-content: space-between;
+}
+
+.nav-link-external svg {
+  opacity: 0.6;
 }
 
 .mobile-bar,

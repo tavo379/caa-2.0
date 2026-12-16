@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import logo from '@repo/ui/brand/caa-logo.svg'
+import { otherApps } from '@repo/ui/apps'
 import { es } from '@/i18n/es'
-import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator, Menu, X } from 'lucide-react'
+import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator, Menu, X, ArrowUpRight } from 'lucide-react'
 
 interface SidebarProps {
     userEmail?: string
@@ -92,6 +93,21 @@ export function Sidebar({ userEmail }: SidebarProps) {
                         </Link>
                     )
                 })}
+
+                <div className="nav-section-label">Espacios</div>
+                {otherApps('os').map((app) => (
+                    <a
+                        key={app.id}
+                        href={app.url}
+                        className="nav-link nav-link-external"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={app.description}
+                    >
+                        <span>{app.label}</span>
+                        <ArrowUpRight size={14} />
+                    </a>
+                ))}
             </nav>
 
             <div style={{

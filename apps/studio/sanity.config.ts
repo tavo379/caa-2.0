@@ -5,12 +5,19 @@ import { schemaTypes } from './schemaTypes'
 import { esESLocale } from '@sanity/locale-es-es'
 import { documentInternationalization } from '@sanity/document-internationalization'
 import BrandIcon from './components/BrandIcon'
+import AppsNavbar from './components/AppsNavbar'
 import structure from './structure'
 
 export default defineConfig({
   name: 'default',
   title: 'Cacao & Avocado',
   icon: BrandIcon,
+
+  studio: {
+    components: {
+      navbar: AppsNavbar,
+    },
+  },
 
   projectId: 'ldpz4q29',
   dataset: 'production',

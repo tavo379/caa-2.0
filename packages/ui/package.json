@@ -9,6 +9,10 @@
       "types": "./tokens.d.ts",
       "default": "./tokens.js"
     },
+    "./apps": {
+      "types": "./apps.d.ts",
+      "default": "./apps.js"
+    },
     "./astro/*": "./astro/*",
     "./styles/*": "./styles/*",
     "./fonts/*": "./fonts/*",
