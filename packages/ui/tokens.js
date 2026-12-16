@@ -17,8 +17,9 @@ export const document = {
   ink: '#111111',
   muted: '#6B6963',
   border: '#E4E1DB',
-  accent: brand.accent,
-  onAccent: brand.fgStrong,
+  // Buttons and highlights on paper are ink, not terracotta: the accent is a detail color.
+  accent: '#111111',
+  onAccent: '#FFFFFF',
 }
 
 export const fontStack = {

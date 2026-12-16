@@ -329,17 +329,18 @@ a:hover {
   font-size: var(--text-base);
 }
 
-/* Primary: filled accent, same as .ds-btn--accent on the website */
+/* Primary: light fill. The terracotta accent stays a detail color, as on the website,
+   and is not used for large filled surfaces. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--fg-strong);
-  border: 1px solid var(--accent);
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--fg-strong);
+  background: var(--fg-strong);
+  border-color: var(--fg-strong);
+  color: var(--bg);
 }
 
 /* Secondary: Transparent with thin border (Glassy) */
@@ -455,8 +456,8 @@ a:hover {
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--accent-muted);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg-strong) 10%, transparent);
 }
 
 .form-input::placeholder,

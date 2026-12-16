@@ -158,7 +158,7 @@ const { app, title, description, kicker, heading, lede, footer, lang = 'es', noi
   .hub-card:hover,
   .hub-card:focus-visible {
     transform: translateY(-3px);
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--fg-strong) 55%, transparent);
     outline: none;
   }
 
@@ -182,7 +182,7 @@ const { app, title, description, kicker, heading, lede, footer, lang = 'es', noi
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--fg);
   }
 
   .hub-footer {
@@ -209,7 +209,7 @@ const { app, title, description, kicker, heading, lede, footer, lang = 'es', noi
 
   .hub-apps a:hover,
   .hub-apps a:focus-visible {
-    color: var(--accent);
+    color: var(--fg-strong);
   }
 
   @media (prefers-reduced-motion: reduce) {
