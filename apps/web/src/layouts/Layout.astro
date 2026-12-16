@@ -5,15 +5,40 @@ import "@repo/ui/styles/index.css";
 import faviconUrl from "@repo/ui/brand/favicon.svg?no-inline";
 import clashDisplay500 from "@repo/ui/fonts/clash-display-500.woff2?url";
 import satoshi400 from "@repo/ui/fonts/satoshi-400.woff2?url";
+import { switchLangPath, type Lang } from "../lib/i18n/paths";
 
 interface Props {
     title: string;
     description?: string;
     lang?: string;
     jsonLd?: Record<string, unknown>;
+    /** Keep the page out of search engines (404, internal pages). */
+    noindex?: boolean;
 }
 
-const { title, description = "Cacao & Avocado", lang = "es", jsonLd } = Astro.props;
+const {
+    title,
+    description = "Cacao & Avocado",
+    lang = "es",
+    jsonLd,
+    noindex = false,
+} = Astro.props;
+
+// Canonical URLs carry no trailing slash, matching how the site is served.
+const clean = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+const absolute = (path: string) => new URL(clean(path), Astro.site).href;
+
+const pathname = Astro.url.pathname;
+const canonical = absolute(pathname);
+const isLocalized = /^\/(es|en)(\/|$)/.test(pathname);
+const alternates = isLocalized && !noindex
+    ? (["es", "en"] as Lang[]).map((code) => ({
+          code,
+          href: absolute(switchLangPath(clean(pathname), code)),
+      }))
+    : [];
+const ogImage = absolute("/og.png");
+const gaId = import.meta.env.PUBLIC_GA_ID;
 ---
 
 <!doctype html>
@@ -28,11 +53,66 @@ const { title, description = "Cacao & Avocado", lang = "es", jsonLd } = Astro.pr
         <meta name="theme-color" content="#111111" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+        {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+        {noindex && <meta name="robots" content="noindex, follow" />}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Cacao & Avocado" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={lang === "en" ? "en_US" : "es_CO"} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
         {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+        {
+            gaId && (
+                <>
+                    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+                    <script is:inline define:vars={{ gaId }}>
+                        window.dataLayer = window.dataLayer || [];
+                        window.gtag = function () { window.dataLayer.push(arguments); };
+                        window.gtag("js", new Date());
+                        window.gtag("config", gaId);
+                    </script>
+                </>
+            )
+        }
     </head>
     <body>
         <Header lang={lang} />
         <slot />
         <Footer lang={lang} />
+        <script>
+            // Click events for the links that matter commercially. No-op until
+            // PUBLIC_GA_ID is set, because window.gtag only exists then.
+            type Gtag = (...args: unknown[]) => void;
+
+            document.addEventListener("click", (event) => {
+                const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+                if (!gtag || !(event.target instanceof Element)) return;
+                const link = event.target.closest<HTMLAnchorElement>("a[href]");
+                if (!link) return;
+
+                const href = link.href;
+                let name = "";
+                if (/calendly\.com|calendar\.app\.google/.test(href)) name = "booking_click";
+                else if (href.startsWith("mailto:")) name = "email_click";
+                else if (/\/(es\/contacto|en\/contact)\/?$/.test(link.pathname)) name = "contact_cta_click";
+                if (!name) return;
+
+                gtag("event", name, {
+                    link_text: (link.textContent ?? "").trim().slice(0, 80),
+                    link_url: href,
+                    page_path: window.location.pathname,
+                });
+            });
+        </script>
     </body>
 </html>

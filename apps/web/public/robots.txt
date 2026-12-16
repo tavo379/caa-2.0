@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ds
+
+Sitemap: https://www.cacaoandavocado.co/sitemap-index.xml

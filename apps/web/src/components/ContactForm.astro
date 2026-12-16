@@ -1,0 +1,239 @@
+---
+import { ArrowRight } from "lucide-astro";
+import { LEADS_ENDPOINT } from "../config/os";
+
+interface Props {
+    lang: "es" | "en";
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+    es: {
+        name: "Tu nombre*",
+        email: "tu@empresa.com*",
+        company: "Nombre de la empresa (opcional)",
+        service: "¿Qué necesitas?*",
+        services: [
+            "Tienda Shopify",
+            "Sitio web",
+            "HubSpot y automatización",
+            "Auditoría de checkout y tracking",
+            "No estoy seguro todavía",
+        ],
+        budget: "Presupuesto aproximado*",
+        budgets: [
+            "Menos de USD 2.000",
+            "USD 2.000 – 5.000",
+            "USD 5.000 – 15.000",
+            "Más de USD 15.000",
+            "Todavía no lo sé",
+        ],
+        message: "Cuéntanos sobre tu proyecto: objetivos, desafíos, cronograma...*",
+        timeline: "Cronograma (opcional)",
+        timelines: ["Lo antes posible", "1-2 meses", "2-3 meses", "Flexible, estoy explorando"],
+        submit: "Enviar mensaje",
+        sending: "Enviando...",
+        success: "Recibimos tu mensaje. Te respondemos en 24 horas.",
+        error: "No pudimos enviar tu mensaje. Escríbenos a hello@cacaoandavocado.co.",
+    },
+    en: {
+        name: "Your name*",
+        email: "you@company.com*",
+        company: "Company name (optional)",
+        service: "What do you need?*",
+        services: [
+            "Shopify store",
+            "Website",
+            "HubSpot and automation",
+            "Checkout and tracking audit",
+            "Not sure yet",
+        ],
+        budget: "Approximate budget*",
+        budgets: [
+            "Under USD 2,000",
+            "USD 2,000 – 5,000",
+            "USD 5,000 – 15,000",
+            "Over USD 15,000",
+            "Not sure yet",
+        ],
+        message: "Tell us about your project: goals, challenges, timeline...*",
+        timeline: "Timeline (optional)",
+        timelines: ["As soon as possible", "1-2 months", "2-3 months", "Flexible, just exploring"],
+        submit: "Send message",
+        sending: "Sending...",
+        success: "We got your message. We reply within 24 hours.",
+        error: "We could not send your message. Write to us at hello@cacaoandavocado.co.",
+    },
+}[lang];
+---
+
+<form
+    class="contact-form"
+    data-lead-form
+    data-endpoint={LEADS_ENDPOINT}
+    data-lang={lang}
+    data-label-submit={copy.submit}
+    data-label-sending={copy.sending}
+    data-msg-success={copy.success}
+    data-msg-error={copy.error}
+>
+    <input type="text" name="name" placeholder={copy.name} aria-label={copy.name} autocomplete="name" maxlength="200" required />
+    <input type="email" name="email" placeholder={copy.email} aria-label={copy.email} autocomplete="email" maxlength="320" required />
+    <input type="text" name="company" placeholder={copy.company} aria-label={copy.company} autocomplete="organization" maxlength="200" />
+    <select name="service" aria-label={copy.service} required>
+        <option value="">{copy.service}</option>
+        {copy.services.map((option) => <option>{option}</option>)}
+    </select>
+    <select name="budget" aria-label={copy.budget} required>
+        <option value="">{copy.budget}</option>
+        {copy.budgets.map((option) => <option>{option}</option>)}
+    </select>
+    <textarea name="message" rows="6" placeholder={copy.message} aria-label={copy.message} maxlength="5000" required></textarea>
+    <select name="timeline" aria-label={copy.timeline}>
+        <option value="">{copy.timeline}</option>
+        {copy.timelines.map((option) => <option>{option}</option>)}
+    </select>
+    <!-- Honeypot: hidden from people, filled by bots. -->
+    <div class="contact-form__trap" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <button type="submit" class="ds-btn ds-btn--primary">
+        <span data-submit-label>{copy.submit}</span>
+        <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
+    </button>
+    <p class="contact-form__status" data-status role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+    type Gtag = (...args: unknown[]) => void;
+
+    document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
+        const status = form.querySelector<HTMLElement>("[data-status]")!;
+        const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+        const label = form.querySelector<HTMLElement>("[data-submit-label]")!;
+        const { endpoint, lang, labelSubmit, labelSending, msgSuccess, msgError } = form.dataset;
+
+        const show = (message: string, state: "success" | "error") => {
+            status.textContent = message;
+            status.dataset.state = state;
+            status.hidden = false;
+        };
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (button.disabled) return;
+
+            const data = new FormData(form);
+            const field = (name: string) => String(data.get(name) ?? "").trim();
+
+            button.disabled = true;
+            label.textContent = labelSending!;
+            status.hidden = true;
+
+            try {
+                const response = await fetch(endpoint!, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: field("name"),
+                        email: field("email"),
+                        company: field("company"),
+                        service: field("service"),
+                        budget: field("budget"),
+                        timeline: field("timeline"),
+                        message: field("message"),
+                        website: field("website"),
+                        lang,
+                        sourceUrl: window.location.href,
+                    }),
+                });
+                if (!response.ok) throw new Error(`Lead endpoint answered ${response.status}`);
+
+                const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+                gtag?.("event", "generate_lead", {
+                    form_language: lang,
+                    service: field("service"),
+                    budget: field("budget"),
+                });
+
+                form.reset();
+                show(msgSuccess!, "success");
+            } catch (error) {
+                console.error(error);
+                show(msgError!, "error");
+            } finally {
+                button.disabled = false;
+                label.textContent = labelSubmit!;
+            }
+        });
+    });
+</script>
+
+<style>
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        padding: var(--space-3) var(--space-4);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: var(--text-base);
+        font-family: var(--font-body);
+        color: var(--fg);
+        transition: border-color var(--ease);
+        width: 100%;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+        color: var(--fg-muted);
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+        outline: none;
+        border-color: var(--border-strong);
+    }
+
+    .contact-form select option {
+        background-color: var(--surface);
+        color: var(--fg);
+    }
+
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .contact-form button[disabled] {
+        opacity: 0.6;
+        cursor: progress;
+    }
+
+    .contact-form__trap {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .contact-form__status {
+        font-size: var(--text-sm);
+        color: var(--fg);
+        padding-left: var(--space-3);
+        border-left: 2px solid var(--success);
+    }
+
+    .contact-form__status[data-state="error"] {
+        border-left-color: var(--danger);
+    }
+</style>

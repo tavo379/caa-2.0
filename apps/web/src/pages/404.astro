@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ArrowRight } from "lucide-astro";
+
+// Served for every unknown URL, so it cannot know the visitor's language:
+// it speaks both and links to each home page.
+const title = "Página no encontrada | Cacao & Avocado";
+const description = "La página que buscas no existe o cambió de dirección.";
+---
+
+<Layout title={title} description={description} lang="es" noindex>
+    <main>
+        <section class="ds-page-hero not-found">
+            <div class="ds-container">
+                <span class="ds-label">404</span>
+                <h1 class="ds-h1">Esta página no existe</h1>
+                <p class="ds-body-lg">
+                    El enlace cambió de dirección o nunca estuvo aquí. Desde el
+                    inicio encuentras los servicios, los proyectos y cómo
+                    escribirnos.
+                </p>
+                <p class="ds-body-lg" lang="en">
+                    This page does not exist. From the home page you can reach
+                    our services, our projects and how to write to us.
+                </p>
+                <div class="not-found__links">
+                    <a href="/es" class="ds-btn ds-btn--primary">
+                        Ir al inicio
+                        <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
+                    </a>
+                    <a href="/en" class="ds-btn ds-btn--primary" lang="en">
+                        Go to home
+                        <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .not-found {
+        min-height: 60vh;
+    }
+
+    .not-found .ds-label {
+        display: block;
+        margin-bottom: var(--space-4);
+    }
+
+    .not-found .ds-body-lg + .ds-body-lg {
+        margin-top: var(--space-4);
+        color: var(--fg-muted);
+    }
+
+    .not-found__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: var(--space-8);
+    }
+</style>

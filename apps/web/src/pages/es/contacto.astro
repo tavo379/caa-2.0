@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { ArrowRight } from "lucide-astro";
+import ContactForm from "../../components/ContactForm.astro";
 
 const lang = "es";
 const title = "Contacto: cuéntanos tu proyecto | Cacao & Avocado";
@@ -56,57 +57,7 @@ const description =
                             Si prefieres escribir, cuéntanos qué necesitas y
                             respondemos en 24 horas.
                         </p>
-                        <form class="contact-form" name="contact-es" netlify>
-                            <input
-                                type="text"
-                                name="nombre"
-                                placeholder="Tu nombre*"
-                                required
-                            />
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="tu@empresa.com*"
-                                required
-                            />
-                            <input
-                                type="text"
-                                name="empresa"
-                                placeholder="Nombre de la empresa (opcional)"
-                            />
-                            <select name="servicio" required>
-                                <option value="">¿Qué necesitas?*</option>
-                                <option>Tienda Shopify</option>
-                                <option>Sitio web</option>
-                                <option>HubSpot y automatización</option>
-                                <option>Auditoría de checkout y tracking</option>
-                                <option>No estoy seguro todavía</option>
-                            </select>
-                            <select name="presupuesto" required>
-                                <option value="">Presupuesto aproximado*</option>
-                                <option value="menos-2000">Menos de USD 2.000</option>
-                                <option value="2000-5000">USD 2.000 – 5.000</option>
-                                <option value="5000-15000">USD 5.000 – 15.000</option>
-                                <option value="mas-15000">Más de USD 15.000</option>
-                                <option value="no-se">Todavía no lo sé</option>
-                            </select>
-                            <textarea
-                                name="descripcion"
-                                rows="6"
-                                placeholder="Cuéntanos sobre tu proyecto: objetivos, desafíos, cronograma...*"
-                                required></textarea>
-                            <select name="cronograma">
-                                <option value="">Cronograma (opcional)</option>
-                                <option>Lo antes posible</option>
-                                <option>1-2 meses</option>
-                                <option>2-3 meses</option>
-                                <option>Flexible, estoy explorando</option>
-                            </select>
-                            <button type="submit" class="ds-btn ds-btn--primary">
-                                Enviar mensaje
-                                <span class="ds-btn__dot"><ArrowRight size={12} strokeWidth={2} /></span>
-                            </button>
-                        </form>
+                        <ContactForm lang={lang} />
                     </div>
                 </div>
             </div>
@@ -201,48 +152,6 @@ const description =
         display: flex;
         flex-direction: column;
         gap: var(--space-5);
-    }
-
-    .contact-form {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-    }
-
-    .contact-form input,
-    .contact-form select,
-    .contact-form textarea {
-        padding: var(--space-3) var(--space-4);
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        font-size: var(--text-base);
-        font-family: var(--font-body);
-        color: var(--fg);
-        transition: border-color var(--ease);
-        width: 100%;
-    }
-
-    .contact-form input::placeholder,
-    .contact-form textarea::placeholder {
-        color: var(--fg-muted);
-    }
-
-    .contact-form input:focus,
-    .contact-form select:focus,
-    .contact-form textarea:focus {
-        outline: none;
-        border-color: var(--border-strong);
-    }
-
-    .contact-form select option {
-        background-color: var(--surface);
-        color: var(--fg);
-    }
-
-    .contact-form textarea {
-        resize: vertical;
-        min-height: 120px;
     }
 
     .info-title {
