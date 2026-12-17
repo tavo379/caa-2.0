@@ -34,7 +34,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
         .order('sort_order')
 
     return (
-        <div style={{ maxWidth: '1000px' }}>
+        <div>
             <div className="page-header">
                 <h1 className="page-title">Configuración</h1>
             </div>
@@ -55,6 +55,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
                 </div>
             )}
 
+            <div className="settings-grid">
             <div className="card">
                 <h2 className="card-title" style={{ marginBottom: 'var(--space-6)' }}>Datos de Facturación & Firma</h2>
 
@@ -166,7 +167,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
             </div>
 
             {/* Cotizador: tarifas, factores y conversión (Reglas 1, 4, 6, 7, 8, 12) */}
-            <div className="card" style={{ marginTop: 'var(--space-6)' }}>
+            <div className="card">
                 <h2 className="card-title" style={{ marginBottom: 'var(--space-6)' }}>
                     Cotizador — Tarifas y Factores
                 </h2>
@@ -275,6 +276,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
                         </button>
                     </div>
                 </form>
+            </div>
             </div>
 
             {/* Anclas por entregable: revisar pisos de mercado cada ~6 meses */}

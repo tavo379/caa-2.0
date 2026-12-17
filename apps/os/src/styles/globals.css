@@ -501,6 +501,19 @@ a:hover {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* Settings: independent forms sit side by side when the screen is wide enough. */
+.settings-grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 1500px) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* =============================================================================
    TABLES
    ============================================================================= */
