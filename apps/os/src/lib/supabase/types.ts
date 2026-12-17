@@ -22,6 +22,25 @@ export type PricingMode = 'hourly' | 'fixed' | 'tbd'
 export type Complexity = 'low' | 'medium' | 'high'
 export type PresetKind = 'standalone' | 'bundle'
 
+// Leads: messages from the website contact form (migration 011)
+export type LeadStatus = 'new' | 'contacted' | 'converted' | 'archived'
+export interface Lead {
+    id: string
+    created_at: string
+    name: string
+    email: string
+    company: string | null
+    service: string | null
+    budget: string | null
+    timeline: string | null
+    message: string
+    lang: 'es' | 'en'
+    source_url: string | null
+    status: LeadStatus
+    client_id: string | null
+    user_id: string
+}
+
 export interface Database {
     public: {
         Tables: {

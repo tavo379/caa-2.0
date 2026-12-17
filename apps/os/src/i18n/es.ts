@@ -17,6 +17,34 @@ export const es = {
         logout: 'Cerrar sesión',
     },
 
+    // Leads (website contact form)
+    leads: {
+        title: 'Leads',
+        subtitle: 'Mensajes que llegan por el formulario del sitio.',
+        filterOpen: 'Por atender',
+        filterAll: 'Todos',
+        empty: 'No hay mensajes por atender',
+        emptyAll: 'Todavía no ha llegado ningún mensaje',
+        emptyDesc: 'Cuando alguien escriba por el formulario del sitio, su mensaje aparece aquí.',
+        reply: 'Responder',
+        markContacted: 'Marcar contactado',
+        convert: 'Convertir en cliente',
+        archive: 'Archivar',
+        reopen: 'Reabrir',
+        viewClient: 'Ver cliente',
+        deleteConfirm: '¿Eliminar este mensaje? No se puede deshacer.',
+        service: 'Necesita',
+        budget: 'Presupuesto',
+        timeline: 'Cronograma',
+        language: 'Idioma',
+        status: {
+            new: 'Nuevo',
+            contacted: 'Contactado',
+            converted: 'Cliente',
+            archived: 'Archivado',
+        },
+    },
+
     // Auth
     auth: {
         login: 'Iniciar sesión',

@@ -6,13 +6,14 @@ import { usePathname } from 'next/navigation'
 import logo from '@repo/ui/brand/caa-logo.svg'
 import { otherApps } from '@repo/ui/apps'
 import { es } from '@/i18n/es'
-import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator, Menu, X, ArrowUpRight } from 'lucide-react'
+import { LayoutDashboard, Users, FileText, LogOut, Settings, BarChart3, FolderKanban, Calculator, Menu, X, ArrowUpRight, Inbox } from 'lucide-react'
 
 interface SidebarProps {
     userEmail?: string
+    newLeads?: number
 }
 
-export function Sidebar({ userEmail }: SidebarProps) {
+export function Sidebar({ userEmail, newLeads = 0 }: SidebarProps) {
     const pathname = usePathname()
     const [open, setOpen] = useState(false)
 
@@ -32,6 +33,7 @@ export function Sidebar({ userEmail }: SidebarProps) {
 
     const navItems = [
         { href: '/', label: es.nav.dashboard, icon: LayoutDashboard },
+        { href: '/leads', label: es.leads.title, icon: Inbox, count: newLeads },
         { href: '/clientes', label: es.nav.clients, icon: Users },
         { href: '/proyectos', label: es.projects.title, icon: FolderKanban },
         { href: '/cotizaciones', label: es.quotes.title, icon: Calculator },
@@ -90,6 +92,9 @@ export function Sidebar({ userEmail }: SidebarProps) {
                         >
                             <Icon size={20} />
                             <span>{item.label}</span>
+                            {'count' in item && item.count ? (
+                                <span className="nav-count" aria-label={`${item.count} nuevos`}>{item.count}</span>
+                            ) : null}
                         </Link>
                     )
                 })}
